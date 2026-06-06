@@ -1,0 +1,71 @@
+/* Font Awesome — icon ko'rinish kafolati */
+
+.feat-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+}
+
+.feat-icon i,
+.feat-icon .fa,
+.feat-item .feat-icon i {
+  font-size: 1.5rem !important;
+  line-height: 1 !important;
+  color: #f4a832 !important;
+  font-style: normal !important;
+  display: inline-block !important;
+  font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif !important;
+  font-weight: 900;
+}
+
+.feat-item .feat-icon i {
+  color: #d4a843 !important;
+}
+
+.fab,
+.fa-brands {
+  font-family: "Font Awesome 6 Brands" !important;
+  font-weight: 400 !important;
+}
+
+.far,
+.fa-regular {
+  font-family: "Font Awesome 6 Free" !important;
+  font-weight: 400 !important;
+}
+
+.fas,
+.fa-solid,
+.section-tag i,
+.sec-tag i,
+.hero-badge i,
+.tour-badge i,
+.tour-location i,
+.tour-rating i,
+.search-box h3 i,
+.nav-cta i,
+.mobile-menu-links i,
+.plane-deco i,
+.tour-meta i,
+.tc-meta-item i {
+  font-family: "Font Awesome 6 Free" !important;
+  font-style: normal !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.section-tag i,
+.sec-tag i {
+  color: var(--accent, #f4a832);
+}
+
+.plane-deco i {
+  color: var(--accent, #f4a832) !important;
+  font-size: inherit !important;
+}
+
+@media (hover: hover) {
+  .feature-card:hover .feat-icon i {
+    color: var(--sky, #0a1628) !important;
+  }
+}

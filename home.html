@@ -1,0 +1,1074 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyWander — Sayohat & Aviabiletlar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+  <link href="./site-enhance.css" rel="stylesheet"/>
+  <link href="./icons-fix.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --sky: #0a1628;
+      --deep: #0d2240;
+      --accent: #f4a832;
+      --gold: #e8943a;
+      --teal: #1a9fa8;
+      --light: #f8f5ef;
+      --white: #ffffff;
+      --muted: #8a9ab5;
+      --card-bg: rgba(255,255,255,0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--sky);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      padding: 1.2rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: transparent;
+      transition: background .4s, backdrop-filter .4s;
+    }
+    nav.scrolled {
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(244,168,50,0.12);
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      letter-spacing: .4px;
+      position: relative; transition: color .3s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 2px; background: var(--accent);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: var(--accent); color: var(--sky);
+      border: none; padding: .55rem 1.4rem;
+      border-radius: 50px; font-weight: 700; font-size: .88rem;
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,168,50,.35); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 70% 40%, rgba(26,159,168,.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(244,168,50,.10) 0%, transparent 55%),
+        linear-gradient(160deg, #040d1a 0%, #0a1e3a 50%, #071525 100%);
+      display: flex; align-items: center;
+      padding: 0 4rem;
+      position: relative; overflow: hidden;
+    }
+
+    /* stars */
+    .stars {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    }
+    .star {
+      position: absolute; border-radius: 50%;
+      background: white; animation: twinkle 3s infinite alternate;
+    }
+    @keyframes twinkle { 0%{opacity:.15} 100%{opacity:.9} }
+
+    /* floating plane */
+    .plane-deco {
+      position: absolute; right: 5%; top: 25%;
+      font-size: 7rem; opacity: .06;
+      animation: floatPlane 6s ease-in-out infinite;
+    }
+    @keyframes floatPlane {
+      0%,100%{transform:translateY(0) rotate(-15deg)}
+      50%{transform:translateY(-30px) rotate(-10deg)}
+    }
+
+    .hero-content { max-width: 680px; animation: fadeUp .9s ease both; }
+    @keyframes fadeUp {
+      from{opacity:0;transform:translateY(40px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(244,168,50,.12); border: 1px solid rgba(244,168,50,.25);
+      color: var(--accent); padding: .4rem 1rem;
+      border-radius: 50px; font-size: .82rem; font-weight: 600;
+      letter-spacing: .5px; margin-bottom: 1.5rem;
+    }
+    .hero-badge i { font-size: .9rem; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      margin-bottom: 1.4rem;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+
+    .hero-sub {
+      color: var(--muted); font-size: 1.1rem; line-height: 1.7;
+      max-width: 520px; margin-bottom: 2.5rem;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary-custom {
+      background: var(--accent); color: var(--sky);
+      border: none; padding: .9rem 2.2rem;
+      border-radius: 50px; font-weight: 700; font-size: .95rem;
+      cursor: pointer; display: flex; align-items: center; gap: .5rem;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary-custom:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(244,168,50,.38);
+    }
+    .btn-outline-custom {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,.2);
+      color: white; padding: .9rem 2.2rem;
+      border-radius: 50px; font-weight: 600; font-size: .95rem;
+      cursor: pointer; display: flex; align-items: center; gap: .5rem;
+      transition: border-color .25s, background .25s, transform .25s;
+    }
+    .btn-outline-custom:hover {
+      border-color: var(--accent); background: rgba(244,168,50,.08);
+      transform: translateY(-3px);
+    }
+
+    .hero-stats {
+      position: absolute; right: 4rem; bottom: 3rem;
+      display: flex; gap: 3rem;
+      animation: fadeUp 1.1s .3s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 900; color: var(--accent);
+      line-height: 1;
+    }
+    .stat-label { color: var(--muted); font-size: .8rem; margin-top: .3rem; }
+
+    /* ─── SEARCH BOX ─── */
+    #search-section {
+      padding: 0 4rem;
+      margin-top: -2rem; position: relative; z-index: 10;
+    }
+    .search-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(20px);
+      border-radius: 20px; padding: 2rem 2.5rem;
+    }
+    .search-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; margin-bottom: 1.5rem; color: var(--white);
+    }
+    .search-tabs { display: flex; gap: 1rem; margin-bottom: 1.8rem; }
+    .stab {
+      background: transparent; border: 1.5px solid rgba(255,255,255,.15);
+      color: var(--muted); padding: .45rem 1.2rem;
+      border-radius: 50px; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: all .25s;
+    }
+    .stab.active, .stab:hover {
+      background: var(--accent); border-color: var(--accent);
+      color: var(--sky);
+    }
+    .search-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; align-items: end; }
+    .field-group label {
+      display: block; font-size: .75rem; color: var(--muted);
+      font-weight: 600; letter-spacing: .6px; margin-bottom: .5rem;
+      text-transform: uppercase;
+    }
+    .field-group input, .field-group select {
+      width: 100%; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: white; padding: .75rem 1rem;
+      border-radius: 12px; font-size: .9rem; outline: none;
+      transition: border-color .25s, background .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .field-group input::placeholder { color: var(--muted); }
+    .field-group input:focus, .field-group select:focus {
+      border-color: var(--accent); background: rgba(244,168,50,.06);
+    }
+    .field-group select option { background: var(--deep); }
+    .search-btn {
+      width: 100%; background: var(--accent);
+      border: none; color: var(--sky);
+      padding: .78rem; border-radius: 12px;
+      font-weight: 700; font-size: .95rem;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; gap: .5rem;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .search-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,168,50,.3); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 4rem; }
+
+    .section-tag {
+      font-size: .78rem; font-weight: 700; letter-spacing: 2px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: .8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+    /* ─── DESTINATIONS ─── */
+    #destinations { background: linear-gradient(180deg, var(--sky) 0%, #060f1e 100%); }
+
+    .dest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .dest-card {
+      border-radius: 20px; overflow: hidden;
+      position: relative; cursor: pointer;
+      height: 320px;
+      transition: transform .35s, box-shadow .35s;
+    }
+    .dest-card:first-child { grid-row: span 2; height: auto; }
+    .dest-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,.5); }
+    .dest-card img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s;
+    }
+    .dest-card:hover img { transform: scale(1.08); }
+    .dest-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.75) 0%, transparent 55%);
+    }
+    .dest-info {
+      position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+    }
+    .dest-country {
+      font-size: .72rem; font-weight: 700; letter-spacing: 1.5px;
+      color: var(--accent); text-transform: uppercase; margin-bottom: .3rem;
+    }
+    .dest-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; line-height: 1.2;
+    }
+    .dest-price {
+      margin-top: .5rem; font-size: .85rem; color: rgba(255,255,255,.7);
+    }
+    .dest-price strong { color: var(--accent); font-size: 1rem; }
+
+    /* ─── FEATURES ─── */
+    #features { background: #060f1e; }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 18px; padding: 2rem;
+      transition: border-color .3s, transform .3s, background .3s;
+    }
+    @media (hover: hover) {
+      .feature-card:hover {
+        border-color: rgba(244,168,50,.3);
+        transform: translateY(-6px);
+        background: rgba(244,168,50,.05);
+      }
+      .feature-card:hover .feat-icon { background: var(--accent); transform: scale(1.06); }
+      .feature-card:hover .feat-icon i { color: var(--sky); }
+    }
+    .feat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: linear-gradient(145deg, rgba(244,168,50,.22), rgba(26,159,168,.12));
+      border: 1px solid rgba(244,168,50,.35);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+      transition: background .3s, transform .3s, border-color .3s;
+    }
+    .feat-icon i { font-size: 1.5rem; color: var(--accent); line-height: 1; }
+    .feat-title { font-weight: 700; font-size: 1rem; margin-bottom: .5rem; }
+    .feat-desc { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+
+    /* ─── POPULAR TOURS ─── */
+    #tours { background: linear-gradient(180deg, #060f1e 0%, var(--sky) 100%); }
+    .tours-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.8rem; margin-top: 3rem; }
+    .tour-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 20px; overflow: hidden;
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+    }
+    .tour-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4);
+      border-color: rgba(244,168,50,.25);
+    }
+    .tour-img { position: relative; height: 200px; overflow: hidden; }
+    .tour-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .tour-card:hover .tour-img img { transform: scale(1.1); }
+    .tour-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--accent); color: var(--sky);
+      padding: .3rem .8rem; border-radius: 50px;
+      font-size: .72rem; font-weight: 700; letter-spacing: .5px;
+    }
+    .tour-rating {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(0,0,0,.6); backdrop-filter: blur(10px);
+      color: white; padding: .3rem .7rem; border-radius: 50px;
+      font-size: .78rem; font-weight: 600;
+    }
+    .tour-rating i { color: var(--accent); margin-right: .2rem; }
+    .tour-body { padding: 1.4rem; }
+    .tour-location { color: var(--muted); font-size: .8rem; margin-bottom: .4rem; display: flex; align-items: center; gap: .3rem; }
+    .tour-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: .8rem; line-height: 1.3; }
+    .tour-meta { display: flex; gap: 1.2rem; color: var(--muted); font-size: .8rem; margin-bottom: 1.2rem; }
+    .tour-meta span { display: flex; align-items: center; gap: .3rem; }
+    .tour-footer { display: flex; align-items: center; justify-content: space-between; }
+    .tour-price { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--accent); }
+    .tour-price small { font-family: 'DM Sans', sans-serif; font-size: .75rem; color: var(--muted); font-weight: 400; }
+    .book-btn {
+      background: transparent; border: 1.5px solid var(--accent);
+      color: var(--accent); padding: .5rem 1.2rem;
+      border-radius: 50px; font-weight: 700; font-size: .82rem;
+      cursor: pointer; transition: background .25s, color .25s, transform .2s;
+    }
+    .book-btn:hover { background: var(--accent); color: var(--sky); transform: scale(1.05); }
+
+    /* ─── BOOKING MODAL ─── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.7); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-box {
+      background: #0d2240; border: 1px solid rgba(244,168,50,.2);
+      border-radius: 24px; padding: 2.5rem; max-width: 520px; width: 90%;
+      position: relative; animation: popIn .3s ease;
+    }
+    @keyframes popIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+    .modal-close {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      background: rgba(255,255,255,.08); border: none; color: white;
+      width: 36px; height: 36px; border-radius: 50%; font-size: 1rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .modal-close:hover { background: rgba(244,168,50,.2); }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900; margin-bottom: .3rem;
+    }
+    .modal-sub { color: var(--muted); font-size: .9rem; margin-bottom: 1.8rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block; font-size: .75rem; color: var(--muted);
+      font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: .4rem;
+    }
+    .form-group input, .form-group select {
+      width: 100%; background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      color: white; padding: .7rem 1rem;
+      border-radius: 10px; font-size: .9rem;
+      outline: none; transition: border-color .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+    .form-group select option { background: var(--deep); }
+    .form-group input::placeholder { color: var(--muted); }
+    .pay-btn {
+      width: 100%; background: var(--accent); border: none;
+      color: var(--sky); padding: 1rem;
+      border-radius: 12px; font-weight: 700; font-size: 1rem;
+      cursor: pointer; margin-top: .5rem;
+      transition: transform .2s, box-shadow .2s;
+      display: flex; align-items: center; justify-content: center; gap: .5rem;
+    }
+    .pay-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(244,168,50,.35); }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--sky); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .testi-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 18px; padding: 1.8rem;
+      transition: border-color .3s, transform .3s;
+    }
+    .testi-card:hover { border-color: rgba(244,168,50,.25); transform: translateY(-5px); }
+    .stars-row { color: var(--accent); font-size: .9rem; margin-bottom: 1rem; }
+    .testi-text { color: rgba(255,255,255,.8); font-size: .92rem; line-height: 1.7; margin-bottom: 1.2rem; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: .8rem; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .9rem; color: var(--sky);
+    }
+    .author-name { font-weight: 700; font-size: .9rem; }
+    .author-loc { color: var(--muted); font-size: .78rem; }
+
+    /* ─── NEWSLETTER ─── */
+    #newsletter {
+      background: linear-gradient(135deg, #0d2240, #0a2e3d);
+      border-top: 1px solid rgba(244,168,50,.1);
+      border-bottom: 1px solid rgba(244,168,50,.1);
+    }
+    .newsletter-inner {
+      max-width: 600px; margin: 0 auto; text-align: center;
+    }
+    .nl-input-row { display: flex; gap: .8rem; margin-top: 2rem; }
+    .nl-input {
+      flex: 1; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: white; padding: .9rem 1.2rem;
+      border-radius: 50px; font-size: .9rem; outline: none;
+      transition: border-color .25s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .nl-input:focus { border-color: var(--accent); }
+    .nl-input::placeholder { color: var(--muted); }
+    .nl-btn {
+      background: var(--accent); color: var(--sky);
+      border: none; padding: .9rem 2rem;
+      border-radius: 50px; font-weight: 700; font-size: .9rem;
+      cursor: pointer; white-space: nowrap;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .nl-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,168,50,.3); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 4rem 4rem 2rem;
+      background: #04090f;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand .logo { font-size: 1.4rem; }
+    .footer-desc { color: var(--muted); font-size: .88rem; line-height: 1.7; margin-top: .8rem; max-width: 260px; }
+    .social-row { display: flex; gap: .7rem; margin-top: 1.2rem; }
+    .soc-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+      color: var(--muted); display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; cursor: pointer; transition: all .25s; text-decoration: none;
+    }
+    .soc-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--sky); }
+    .footer-col h4 { font-weight: 700; font-size: .9rem; margin-bottom: 1.2rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: .6rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: .88rem; transition: color .25s; }
+    .footer-col ul li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: 1.5rem; text-align: center;
+      color: var(--muted); font-size: .82rem;
+    }
+
+    /* ─── SCROLL TOP ─── */
+    #scrollTop {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--accent); color: var(--sky);
+      border: none; font-size: 1.1rem; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      box-shadow: 0 6px 20px rgba(244,168,50,.35);
+      transition: transform .2s;
+    }
+    #scrollTop:hover { transform: translateY(-3px); }
+    #scrollTop.visible { display: flex; }
+
+    /* ─── SUCCESS MSG ─── */
+    .success-box {
+      display: none; text-align: center; padding: 1.5rem;
+    }
+    .success-box.show { display: block; }
+    .success-icon { font-size: 3rem; color: var(--accent); margin-bottom: 1rem; }
+    .modal-form.hide { display: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width: 992px){
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      #hero { padding-top: 6.5rem; min-height: auto; }
+      #hero, section, #search-section { padding-left: 1.25rem; padding-right: 1.25rem; }
+      section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .dest-card:first-child { grid-row: span 1; height: 260px; }
+      .hero-stats { position: relative; right: auto; bottom: auto; margin-top: 2rem; justify-content: flex-start; flex-wrap: wrap; }
+      .features-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .tours-grid { grid-template-columns: 1fr; }
+    }
+    @media(max-width: 576px){
+      h1 { font-size: 2.5rem; }
+      .dest-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nl-input-row { flex-direction: column; }
+      footer { padding: 3rem 1.5rem 1.5rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<nav id="navbar">
+  <a href="./home.html" class="logo-link"><div class="logo">Sky<span>Wander</span></div></a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Manzillar</a></li>
+    <li><a href="#tours">Turlar</a></li>
+    <li><a href="#features">Xizmatlar</a></li>
+    <li><a href="#testimonials">Sharhlar</a></li>
+    <li><a href="#newsletter">Aloqa</a></li>
+  </ul>
+  <div class="nav-pages">
+    <a href="./home.html">Bosh</a>
+    <a href="./travel.html">Sayohat</a>
+    <a href="./premium.html">Premium</a>
+  </div>
+  <button class="nav-cta" onclick="openModal('Tanlangan Tur')"><i class="fa-solid fa-ticket"></i> Bilet Sotib Ol</button>
+</nav>
+
+
+<section id="hero">
+  <div class="stars" id="starsContainer"></div>
+  <div class="plane-deco" aria-hidden="true"><i class="fa-solid fa-plane"></i></div>
+  <div class="hero-content" data-aos="fade-up" data-aos-duration="900">
+    <div class="hero-badge"><i class="fa-solid fa-globe"></i> 150+ Mamlakat • Onlayn Bilet</div>
+    <h1>Dunyo <em>Seni</em> Kutmoqda</h1>
+    <p class="hero-sub">Orzuingizdagi sayohatni bir daqiqada rejalang. Aviabilet, mehmonxona va tour paketlarini eng qulay narxlarda band qiling.</p>
+    <div class="hero-btns">
+      <button class="btn-primary-custom" onclick="document.getElementById('search-section').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-magnifying-glass"></i> Bilet Qidirish
+      </button>
+      <button class="btn-outline-custom" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-circle-play"></i> Turlarni Ko'rish
+      </button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Mamnun Mijoz</div></div>
+      <div class="stat"><div class="stat-num">150+</div><div class="stat-label">Mamlakat</div></div>
+      <div class="stat"><div class="stat-num">4.9<i class="fa-solid fa-star" style="font-size:.65em;margin-left:2px"></i></div><div class="stat-label">Reyting</div></div>
+    </div>
+  </div>
+</section>
+
+
+<div id="search-section">
+  <div class="container-fluid">
+    <div class="search-box">
+      <h3><i class="fa-solid fa-plane"></i> Sayohatni Rejalashtiring</h3>
+      <div class="search-tabs">
+        <button class="stab active" onclick="setTab(this)">Aviabilet</button>
+        <button class="stab" onclick="setTab(this)">Tour Paket</button>
+        <button class="stab" onclick="setTab(this)">Mehmonxona</button>
+        <button class="stab" onclick="setTab(this)">Transfer</button>
+      </div>
+      <div class="search-fields">
+        <div class="field-group">
+          <label>Qayerdan</label>
+          <input type="text" placeholder="Toshkent (TAS)"/>
+        </div>
+        <div class="field-group">
+          <label>Qayerga</label>
+          <input type="text" placeholder="Dubai (DXB)"/>
+        </div>
+        <div class="field-group">
+          <label>Jo'nash Sanasi</label>
+          <input type="date"/>
+        </div>
+        <div class="field-group">
+          <label>Qaytish Sanasi</label>
+          <input type="date"/>
+        </div>
+        <div class="field-group">
+          <label>Yo'lovchilar</label>
+          <select>
+            <option>1 Kishi</option>
+            <option>2 Kishi</option>
+            <option>3 Kishi</option>
+            <option>4+ Kishi</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Sinf</label>
+          <select>
+            <option>Econom</option>
+            <option>Business</option>
+            <option>First Class</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>&nbsp;</label>
+          <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i> Qidirish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<section id="destinations">
+  <div class="section-tag"><i class="fa-solid fa-globe-americas"></i> Mashhur Manzillar</div>
+  <div class="section-title">Eng Ko'p Tanlangan<br>Yo'nalishlar</div>
+  <div class="dest-grid">
+    <div class="dest-card" onclick="openModal('Dubai — Oltin Shahar')">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&q=80" alt="Dubai"/>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-country">🇦🇪 BAA</div>
+        <div class="dest-name">Dubai</div>
+        <div class="dest-price">dan <strong>$299</strong> / kishi</div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Istanbul — Ikki Qit\'a')">
+      <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=80" alt="Istanbul"/>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-country">🇹🇷 Turkiya</div>
+        <div class="dest-name">Istanbul</div>
+        <div class="dest-price">dan <strong>$199</strong> / kishi</div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Bangkok — Osiyo Durdonasi')">
+      <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80" alt="Bangkok"/>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-country">🇹🇭 Tailand</div>
+        <div class="dest-name">Bangkok</div>
+        <div class="dest-price">dan <strong>$349</strong> / kishi</div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Paris — Muhabbat Shahri')">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris"/>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-country">🇫🇷 Fransiya</div>
+        <div class="dest-name">Paris</div>
+        <div class="dest-price">dan <strong>$459</strong> / kishi</div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Maldive — Jannat Orollari')">
+      <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives"/>
+      <div class="dest-overlay"></div>
+      <div class="dest-info">
+        <div class="dest-country">🇲🇻 Maldiv</div>
+        <div class="dest-name">Maldive</div>
+        <div class="dest-price">dan <strong>$799</strong> / kishi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="features">
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6">
+      <div class="section-tag"><i class="fa-solid fa-bolt"></i> Nima Uchun Biz?</div>
+      <div class="section-title">Sayohatingizni<br>Biz Bilan Oson Qiling</div>
+    </div>
+    <div class="col-md-6">
+      <p class="section-sub">Yillar davomida 50,000+ mijozga xizmat ko'rsatib, sayohat sohasida ishonchli brendga aylandik. Har bir safar — yangi tajriba.</p>
+    </div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="feat-title">100% Xavfsiz To'lov</div>
+      <div class="feat-desc">SSL shifrlash va PCI DSS sertifikatlangan to'lov tizimi. Pullaringiz to'liq himoyalangan.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+      <div class="feat-title">Tezkor Bron</div>
+      <div class="feat-desc">2 daqiqada bilet bron qiling. Darhol elektron bilet email manzilingizga yuboriladi.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+      <div class="feat-title">24/7 Qo'llab-quvvatlash</div>
+      <div class="feat-desc">Har qanday savolingiz bo'lsa, bizning mutaxassislarimiz doim yordam berishga tayyor.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon"><i class="fa-solid fa-tag"></i></div>
+      <div class="feat-title">Eng Yaxshi Narx</div>
+      <div class="feat-desc">Narx kafolati. Agar arzonroq topsangiz, farqini qaytarib beramiz.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon"><i class="fa-solid fa-rotate"></i></div>
+      <div class="feat-title">Bekor Qilish Imkoniyati</div>
+      <div class="feat-desc">Rejalaringiz o'zgardimi? Ko'pchilik turlar uchun bepul bekor qilish imkoniyati mavjud.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feat-icon"><i class="fa-solid fa-language"></i></div>
+      <div class="feat-title">Ko'p Tillilik</div>
+      <div class="feat-desc">Uzbek, Rus, Ingliz tillarida xizmat. Visa hujjatlarida ham yordam beramiz.</div>
+    </div>
+  </div>
+</section>
+
+
+<section id="tours">
+  <div class="d-flex justify-content-between align-items-end mb-2">
+    <div>
+      <div class="section-tag"><i class="fa-solid fa-map"></i> Mashhur Turlar</div>
+      <div class="section-title">Eng Ko'p Sotilgan<br>Tour Paketlar</div>
+    </div>
+    <button class="btn-outline-custom" style="white-space:nowrap">Barchasini Ko'r <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <div class="tours-grid">
+    
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1547483238-2cbf881a559f?w=500&q=80" alt="Bali"/>
+        <div class="tour-badge"><i class="fa-solid fa-fire"></i> Bestseller</div>
+        <div class="tour-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-location"><i class="fa-solid fa-location-dot"></i> Bali, Indoneziya</div>
+        <div class="tour-title">Bali — Xudolar Oroli 7 Kunlik Safari</div>
+        <div class="tour-meta">
+          <span><i class="fa-solid fa-calendar-days"></i> 7 kun</span>
+          <span><i class="fa-solid fa-users"></i> Maks 12</span>
+          <span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+        </div>
+        <div class="tour-footer">
+          <div class="tour-price">$899 <small>/kishi</small></div>
+          <button class="book-btn" onclick="openModal('Bali — Xudolar Oroli 7 Kunlik Safari')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=500&q=80" alt="Istanbul"/>
+        <div class="tour-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Premium</div>
+        <div class="tour-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-location"><i class="fa-solid fa-location-dot"></i> Istanbul, Turkiya</div>
+        <div class="tour-title">Istanbul & Kapadokiya 5 Kunlik Ekskursiya</div>
+        <div class="tour-meta">
+          <span><i class="fa-solid fa-calendar-days"></i> 5 kun</span>
+          <span><i class="fa-solid fa-users"></i> Maks 20</span>
+          <span><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+        </div>
+        <div class="tour-footer">
+          <div class="tour-price">$549 <small>/kishi</small></div>
+          <button class="book-btn" onclick="openModal('Istanbul & Kapadokiya 5 Kunlik Ekskursiya')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&q=80" alt="Japan"/>
+        <div class="tour-badge"><i class="fa-solid fa-leaf"></i> Yangi</div>
+        <div class="tour-rating"><i class="fa-solid fa-star"></i> 5.0</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-location"><i class="fa-solid fa-location-dot"></i> Tokio, Yaponiya</div>
+        <div class="tour-title">Yaponiya Sakarasi — Tokyo & Kyoto 10 Kun</div>
+        <div class="tour-meta">
+          <span><i class="fa-solid fa-calendar-days"></i> 10 kun</span>
+          <span><i class="fa-solid fa-users"></i> Maks 15</span>
+          <span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+        </div>
+        <div class="tour-footer">
+          <div class="tour-price">$1,299 <small>/kishi</small></div>
+          <button class="book-btn" onclick="openModal('Yaponiya Sakarasi — Tokyo & Kyoto 10 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=500&q=80" alt="Egypt"/>
+        <div class="tour-badge"><i class="fa-solid fa-landmark"></i> Tarixiy</div>
+        <div class="tour-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-location"><i class="fa-solid fa-location-dot"></i> Qohira, Misr</div>
+        <div class="tour-title">Misr Sirlari — Piramidalar & Nil Kruizi 8 Kun</div>
+        <div class="tour-meta">
+          <span><i class="fa-solid fa-calendar-days"></i> 8 kun</span>
+          <span><i class="fa-solid fa-users"></i> Maks 25</span>
+          <span><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+        </div>
+        <div class="tour-footer">
+          <div class="tour-price">$699 <small>/kishi</small></div>
+          <button class="book-btn" onclick="openModal('Misr Sirlari — Piramidalar & Nil Kruizi 8 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500&q=80" alt="Swiss"/>
+        <div class="tour-badge"><i class="fa-solid fa-mountain"></i> Tabiat</div>
+        <div class="tour-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-location"><i class="fa-solid fa-location-dot"></i> Bern, Shveytsariya</div>
+        <div class="tour-title">Shveytsariya Alps — Trekking & Muzliklar 6 Kun</div>
+        <div class="tour-meta">
+          <span><i class="fa-solid fa-calendar-days"></i> 6 kun</span>
+          <span><i class="fa-solid fa-users"></i> Maks 10</span>
+          <span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+        </div>
+        <div class="tour-footer">
+          <div class="tour-price">$1,099 <small>/kishi</small></div>
+          <button class="book-btn" onclick="openModal('Shveytsariya Alps — Trekking & Muzliklar 6 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="tour-card">
+      <div class="tour-img">
+        <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=500&q=80" alt="Maldives"/>
+        <div class="tour-badge"><i class="fa-solid fa-gem"></i> Luxury</div>
+        <div class="tour-rating"><i class="fa-solid fa-star"></i> 5.0</div>
+      </div>
+      <div class="tour-body">
+        <div class="tour-location"><i class="fa-solid fa-location-dot"></i> Malé, Maldiv</div>
+        <div class="tour-title">Maldiv Honeymoon — Over Water Villa 5 Kun</div>
+        <div class="tour-meta">
+          <span><i class="fa-solid fa-calendar-days"></i> 5 kun</span>
+          <span><i class="fa-solid fa-users"></i> Juftlar</span>
+          <span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+        </div>
+        <div class="tour-footer">
+          <div class="tour-price">$1,899 <small>/kishi</small></div>
+          <button class="book-btn" onclick="openModal('Maldiv Honeymoon — Over Water Villa 5 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="testimonials">
+  <div class="text-center mb-2">
+    <div class="section-tag" style="text-align:center"><i class="fa-solid fa-comments"></i> Mijozlar Fikri</div>
+    <div class="section-title" style="text-align:center">Ular Bizni Ishondi,<br>Siz Ham Ishoning</div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="testi-text">"Dubaiga safari ajoyib o'tdi! Hamma narsa rejalashtirilgan, guide professional va mehribon. Keyin ham albatta SkyWander orqali boramiz!"</div>
+      <div class="testi-author">
+        <div class="avatar">ZA</div>
+        <div><div class="author-name">Zulfiya Azimova</div><div class="author-loc">📍 Toshkent</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="testi-text">"Istanbul & Kapadokiya safari umrimning eng yaxshi tajribalaridan biri bo'ldi. Narx-sifat nisbati ideal. Tavsiya qilaman!"</div>
+      <div class="testi-author">
+        <div class="avatar">BM</div>
+        <div><div class="author-name">Bobur Mirzayev</div><div class="author-loc">📍 Samarqand</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars-row">★★★★★</div>
+      <div class="testi-text">"Oilam bilan Tailandga bordik, hammasi mukammal edi. Vizadan tortib transfer va mehmonxonagacha hamma narsani o'zlari hal qilishdi."</div>
+      <div class="testi-author">
+        <div class="avatar">NK</div>
+        <div><div class="author-name">Nodira Karimova</div><div class="author-loc">📍 Andijon</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="newsletter">
+  <div class="newsletter-inner">
+    <div class="section-tag" style="text-align:center"><i class="fa-solid fa-envelope"></i> Yangiliklar</div>
+    <div class="section-title" style="text-align:center">Maxsus Takliflardan<br>Xabardor Bo'ling</div>
+    <p style="color:var(--muted);margin-top:.8rem">Eng arzon aviabiletlar va maxsus chegirmalar haqida birinchi bo'lib bilib oling.</p>
+    <div class="nl-input-row">
+      <input class="nl-input" type="email" placeholder="Email manzilingiz..."/>
+      <button class="nl-btn" onclick="nlSubmit(this)"><i class="fa-solid fa-paper-plane"></i> Obuna</button>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Sky<span>Wander</span></div>
+      <div class="footer-desc">Sayohatni sevuvchilar uchun yaratilgan platforma. 2019 yildan beri 50,000+ mijozga xizmat ko'rsatamiz.</div>
+      <div class="social-row">
+        <a class="soc-btn" href="https://www.instagram.com/yuldashevvv_770?igsh=MTg3ajc1YzdlenZmbg=="><i class="fa-brands fa-instagram"></i></a>
+        <a class="soc-btn" href="https://t.me/yuldashevvv_770"><i class="fa-brands fa-telegram"></i></a>
+        <a class="soc-btn" href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a class="soc-btn" href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Yo'nalishlar</h4>
+      <ul>
+        <li><a href="#">Dubai</a></li>
+        <li><a href="#">Istanbul</a></li>
+        <li><a href="#">Maldiv</a></li>
+        <li><a href="#">Tailand</a></li>
+        <li><a href="#">Yaponiya</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Xizmatlar</h4>
+      <ul>
+        <li><a href="#">Aviabilet</a></li>
+        <li><a href="#">Tour Paket</a></li>
+        <li><a href="#">Mehmonxona</a></li>
+        <li><a href="#">Viza Yordam</a></li>
+        <li><a href="#">Transfer</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kompaniya</h4>
+      <ul>
+        <li><a href="#">Biz Haqimizda</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Karyera</a></li>
+        <li><a href="#">Aloqa</a></li>
+        <li><a href="#">Maxfiylik</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2025 SkyWander. Barcha huquqlar himoyalangan. 🌍</div>
+</footer>
+
+
+<div class="modal-overlay" id="bookModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="modal-form">
+      <div class="modal-title">✈ Bilet Band Qilish</div>
+      <div class="modal-sub" id="modalTourName">Tanlangan tur</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ism</label>
+          <input type="text" placeholder="Ismingiz"/>
+        </div>
+        <div class="form-group">
+          <label>Familiya</label>
+          <input type="text" placeholder="Familiyangiz"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="+998 90 000 00 00"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="email@example.com"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jo'nash Sanasi</label>
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <label>Yo'lovchilar Soni</label>
+          <select>
+            <option>1 kishi</option>
+            <option>2 kishi</option>
+            <option>3 kishi</option>
+            <option>4+ kishi</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>To'lov Usuli</label>
+        <select>
+          <option>Click / Payme</option>
+          <option>Visa / Mastercard</option>
+          <option>Naqd pul</option>
+          <option>Muddatli to'lov</option>
+        </select>
+      </div>
+      <button class="pay-btn" onclick="submitBooking()">
+        <i class="fa-solid fa-lock"></i> Xavfsiz Band Qilish
+      </button>
+    </div>
+    <div class="success-box" id="successBox">
+      <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="modal-title">Tabriklaymiz!</div>
+      <p style="color:var(--muted);margin-top:.5rem;line-height:1.6">Bron muvaffaqiyatli amalga oshirildi! Tez orada menejerimiz siz bilan bog'lanadi.</p>
+      <button class="pay-btn" style="margin-top:1.5rem" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+</div>
+
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="./site-enhance.js"></script>
+<script>
+  // Tabs
+  function setTab(el){
+    document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Modal
+  function openModal(name){
+    document.getElementById('modalTourName').textContent=name||'';
+    document.getElementById('bookModal').classList.add('active');
+    document.querySelector('.modal-form').classList.remove('hide');
+    document.getElementById('successBox').classList.remove('show');
+  }
+  function closeModal(){
+    document.getElementById('bookModal').classList.remove('active');
+  }
+  document.getElementById('bookModal').addEventListener('click',function(e){
+    if(e.target===this) closeModal();
+  });
+
+  function submitBooking(){
+    document.querySelector('.modal-form').classList.add('hide');
+    document.getElementById('successBox').classList.add('show');
+  }
+
+  // Newsletter
+  function nlSubmit(btn){
+    btn.innerHTML='<i class="fa-solid fa-check"></i> Obuna Olindi!';
+    btn.style.background='#1a9fa8';
+    btn.disabled=true;
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+

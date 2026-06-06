@@ -1,0 +1,2065 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkyWander — Premium Travel & Tours Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/><style>
+:root{
+  --ink:#0b0e14;--ink2:#141820;--ink3:#1c2230;
+  --gold:#d4a843;--gold2:#e8c068;--gold3:#f0d090;
+  --teal:#12a89b;--teal2:#0d8c80;
+  --rose:#c94f5f;
+  --muted:#6b7a9a;--muted2:#8a9ab8;
+  --border:rgba(255,255,255,0.07);
+  --card:rgba(255,255,255,0.03);
+  --white:#fff;
+  --light:#f4f1eb;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden}
+ 
+
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0b0e14}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+ 
+
+#nav{
+  position:fixed;top:0;width:100%;z-index:9999;
+  padding:0 5rem;height:74px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s;
+}
+#nav.solid{
+  background:rgba(11,14,20,0.97);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(24px);
+}
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.75rem;font-weight:700;color:var(--gold);
+  letter-spacing:1px;display:flex;align-items:center;gap:.3rem;
+}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);display:inline-block;margin-bottom:2px;
+}
+.nav-center{display:flex;gap:2.5rem;list-style:none}
+.nav-center a{
+  color:var(--muted2);text-decoration:none;font-size:.88rem;font-weight:500;
+  letter-spacing:.3px;transition:color .25s;position:relative;
+}
+.nav-center a:hover{color:var(--white)}
+.nav-center a.active{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-login{
+  color:var(--muted2);background:none;border:none;
+  font-size:.88rem;font-weight:500;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:color .25s;
+}
+.nav-login:hover{color:var(--white)}
+.nav-signup{
+  background:var(--gold);color:var(--ink);
+  border:none;padding:.5rem 1.5rem;border-radius:8px;
+  font-weight:700;font-size:.88rem;cursor:pointer;
+  font-family:'Outfit',sans-serif;
+  transition:all .25s;
+}
+.nav-signup:hover{background:var(--gold2);transform:translateY(-1px)}
+.hamburger{display:none;background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer}
+ 
+
+#hero{
+  min-height:100vh;position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  background:linear-gradient(135deg,#06090f 0%,#0d1520 45%,#0a1a1f 100%);
+}
+.hero-bg-mesh{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.mesh-blob{
+  position:absolute;border-radius:50%;filter:blur(80px);opacity:.2;
+}
+.blob1{width:600px;height:600px;background:#12a89b;top:-100px;right:-100px;animation:drift1 12s ease-in-out infinite}
+.blob2{width:500px;height:500px;background:#d4a843;bottom:-150px;left:-50px;animation:drift2 15s ease-in-out infinite}
+.blob3{width:350px;height:350px;background:#c94f5f;top:40%;left:40%;animation:drift3 18s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,30px) scale(1.1)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-40px) scale(1.08)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(-20px,20px)}}
+ 
+
+#particles{position:absolute;inset:0;pointer-events:none}
+ 
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  padding:6rem 5rem 4rem;max-width:1400px;margin:0 auto;width:100%;
+}
+.hero-left{animation:slideUp .9s ease both}
+@keyframes slideUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+ 
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.25);
+  color:var(--gold);padding:.4rem 1rem;border-radius:6px;
+  font-size:.78rem;font-weight:600;letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:1.8rem;
+}
+.hero-eyebrow i{font-size:.85rem}
+ 
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.2rem,5.5vw,5rem);
+  font-weight:700;line-height:1.08;margin-bottom:1.5rem;
+}
+h1 .accent{color:var(--gold);font-style:italic}
+h1 .accent2{color:var(--teal)}
+ 
+.hero-desc{
+  color:var(--muted2);font-size:1.05rem;line-height:1.75;
+  max-width:480px;margin-bottom:2.5rem;
+}
+ 
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-gold{
+  background:var(--gold);color:var(--ink);
+  border:none;padding:.9rem 2.2rem;border-radius:10px;
+  font-weight:700;font-size:.95rem;cursor:pointer;
+  display:flex;align-items:center;gap:.5rem;font-family:'Outfit',sans-serif;
+  transition:all .3s;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-3px);box-shadow:0 16px 40px rgba(212,168,67,.3)}
+.btn-ghost{
+  background:transparent;border:1px solid rgba(255,255,255,.2);
+  color:var(--white);padding:.9rem 2.2rem;border-radius:10px;
+  font-weight:600;font-size:.95rem;cursor:pointer;
+  display:flex;align-items:center;gap:.5rem;font-family:'Outfit',sans-serif;
+  transition:all .3s;
+}
+.btn-ghost:hover{border-color:var(--gold);background:rgba(212,168,67,.08);transform:translateY(-3px)}
+ 
+.hero-trust{display:flex;gap:2rem;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:.6rem}
+.trust-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;color:var(--gold);
+}
+.trust-label{font-size:.78rem;color:var(--muted);line-height:1.3}
+ 
+
+.hero-right{position:relative;height:560px;animation:slideUp 1s .2s ease both}
+.floating-card{
+  position:absolute;background:rgba(20,24,32,0.95);
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;
+  backdrop-filter:blur(20px);padding:1.2rem 1.4rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.fc-main{
+  width:340px;top:40px;left:0;
+  animation:float1 6s ease-in-out infinite;
+}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.fc-small{
+  width:220px;top:260px;right:-30px;
+  animation:float2 7s 1s ease-in-out infinite;
+}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fc-tiny{
+  width:200px;bottom:60px;left:20px;
+  animation:float3 8s .5s ease-in-out infinite;
+}
+@keyframes float3{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+ 
+.fc-img{
+  width:100%;height:160px;object-fit:cover;
+  border-radius:10px;margin-bottom:1rem;
+}
+.fc-tag{
+  background:var(--gold);color:var(--ink);
+  padding:.2rem .7rem;border-radius:5px;
+  font-size:.7rem;font-weight:700;display:inline-block;margin-bottom:.5rem;
+}
+.fc-title{font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.fc-meta{display:flex;justify-content:space-between;align-items:center}
+.fc-price{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold)}
+.fc-rating{display:flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--muted2)}
+.fc-rating i{color:var(--gold);font-size:.8rem}
+ 
+.fc-small-content{display:flex;align-items:center;gap:.8rem}
+.fc-small-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:rgba(18,168,155,.15);display:flex;align-items:center;
+  justify-content:center;color:var(--teal);font-size:1.2rem;flex-shrink:0;
+}
+.fc-small-label{font-size:.75rem;color:var(--muted);margin-bottom:.2rem}
+.fc-small-val{font-weight:600;font-size:.9rem}
+.fc-small-sub{font-size:.72rem;color:var(--teal);margin-top:.1rem}
+ 
+.fc-tiny-content{display:flex;align-items:center;gap:.8rem}
+.fc-tiny-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--rose),var(--gold));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.8rem;color:var(--ink);flex-shrink:0;
+}
+.fc-tiny-text{}
+.fc-tiny-name{font-weight:600;font-size:.82rem}
+.fc-tiny-msg{font-size:.74rem;color:var(--muted2);margin-top:.15rem}
+.fc-stars{color:var(--gold);font-size:.72rem;margin-top:.15rem}
+ 
+
+#search{
+  position:relative;z-index:10;
+  padding:0 5rem;margin-top:-2rem;
+}
+.search-panel{
+  background:rgba(20,24,32,0.98);
+  border:1px solid rgba(212,168,67,.2);
+  border-radius:20px;padding:2rem 2.5rem;
+  backdrop-filter:blur(30px);
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+}
+.search-tabs{display:flex;gap:.5rem;margin-bottom:2rem;border-bottom:1px solid var(--border);padding-bottom:1rem}
+.stab{
+  background:none;border:none;color:var(--muted);
+  padding:.5rem 1.2rem;border-radius:8px;
+  font-size:.88rem;font-weight:500;cursor:pointer;
+  font-family:'Outfit',sans-serif;
+  display:flex;align-items:center;gap:.4rem;
+  transition:all .25s;
+}
+.stab:hover,.stab.active{background:rgba(212,168,67,.12);color:var(--gold)}
+.stab.active{font-weight:600}
+ 
+.search-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1.4fr 1fr 1fr .8fr .8fr auto;
+  gap:.8rem;align-items:end;
+}
+.sg-group label{
+  display:block;font-size:.7rem;color:var(--muted);
+  font-weight:600;letter-spacing:.8px;text-transform:uppercase;
+  margin-bottom:.5rem;
+}
+.sg-group input,.sg-group select{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);color:var(--white);
+  padding:.72rem 1rem;border-radius:10px;font-size:.88rem;
+  outline:none;transition:all .25s;font-family:'Outfit',sans-serif;
+}
+.sg-group input::placeholder{color:var(--muted)}
+.sg-group input:focus,.sg-group select:focus{border-color:var(--gold);background:rgba(212,168,67,.06)}
+.sg-group select option{background:#141820}
+.search-go{
+  width:100%;background:var(--gold);color:var(--ink);
+  border:none;padding:.74rem 1rem;border-radius:10px;
+  font-weight:700;font-size:.9rem;cursor:pointer;
+  font-family:'Outfit',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+  white-space:nowrap;transition:all .25s;
+}
+.search-go:hover{background:var(--gold2);transform:translateY(-2px)}
+ 
+
+.sec{padding:6rem 5rem}
+.sec-tag{
+  font-size:.72rem;font-weight:700;letter-spacing:2.5px;
+  color:var(--gold);text-transform:uppercase;margin-bottom:.8rem;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2.2rem,4vw,3.2rem);font-weight:700;line-height:1.1;
+}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-sub{color:var(--muted2);font-size:1rem;line-height:1.7;max-width:500px;margin-top:.8rem}
+ 
+
+#destinations{background:linear-gradient(180deg,var(--ink) 0%,#060c14 100%)}
+.dest-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;gap:2rem;flex-wrap:wrap}
+ 
+.filter-pills{display:flex;gap:.5rem;flex-wrap:wrap}
+.fpill{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--muted2);padding:.4rem 1rem;border-radius:50px;
+  font-size:.8rem;font-weight:500;cursor:pointer;transition:all .25s;
+  font-family:'Outfit',sans-serif;
+}
+.fpill:hover,.fpill.active{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+ 
+.dest-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:1.2rem;
+}
+.dest-card{
+  position:relative;border-radius:16px;overflow:hidden;
+  cursor:pointer;transition:transform .4s,box-shadow .4s;
+}
+.dest-card:hover{transform:translateY(-6px);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.dest-card.big{grid-row:1/3}
+.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.dest-card:hover img{transform:scale(1.07)}
+.dest-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.2) 50%,transparent 100%);
+}
+.dest-info{position:absolute;bottom:0;left:0;right:0;padding:1.4rem 1.6rem}
+.dest-ctry{
+  font-size:.68rem;font-weight:700;letter-spacing:1.5px;
+  color:var(--gold2);text-transform:uppercase;margin-bottom:.3rem;
+}
+.dest-city{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:700;line-height:1.1;margin-bottom:.5rem;
+}
+.dest-card.big .dest-city{font-size:2.2rem}
+.dest-row{display:flex;align-items:center;justify-content:space-between}
+.dest-price{font-size:.85rem;color:rgba(255,255,255,.7)}
+.dest-price strong{color:var(--gold);font-size:1rem}
+.dest-pill{
+  background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  color:var(--white);padding:.3rem .8rem;border-radius:50px;
+  font-size:.72rem;font-weight:600;
+}
+.dest-wishlist{
+  position:absolute;top:1rem;right:1rem;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(0,0,0,.4);backdrop-filter:blur(8px);
+  border:none;color:var(--white);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all .25s;
+}
+.dest-wishlist:hover,.dest-wishlist.liked{background:var(--rose);color:var(--white)}
+ 
+
+#tours{background:#060c14}
+.tours-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1rem}
+ 
+.sort-select{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--muted2);padding:.5rem 1rem;border-radius:8px;
+  font-size:.82rem;font-family:'Outfit',sans-serif;outline:none;
+  cursor:pointer;transition:border-color .25s;
+}
+.sort-select:focus{border-color:var(--gold)}
+.sort-select option{background:#141820}
+ 
+.tours-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.6rem}
+ 
+.tour-card{
+  background:rgba(20,24,32,1);
+  border:1px solid var(--border);border-radius:18px;
+  overflow:hidden;transition:all .35s;cursor:pointer;
+}
+.tour-card:hover{
+  transform:translateY(-8px);border-color:rgba(212,168,67,.3);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+}
+.tc-img-wrap{position:relative;height:210px;overflow:hidden}
+.tc-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tour-card:hover .tc-img-wrap img{transform:scale(1.08)}
+ 
+.tc-badge{
+  position:absolute;top:1rem;left:1rem;
+  padding:.3rem .85rem;border-radius:6px;
+  font-size:.7rem;font-weight:700;letter-spacing:.5px;
+}
+.badge-hot{background:#d4a843;color:#0b0e14}
+.badge-new{background:#12a89b;color:#fff}
+.badge-sale{background:#c94f5f;color:#fff}
+.badge-lux{background:linear-gradient(135deg,#9b7b3a,#d4a843);color:#fff}
+.badge-eco{background:#2d7a4f;color:#fff}
+ 
+.tc-rating-wrap{
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(10px);
+  padding:.3rem .7rem;border-radius:6px;
+  display:flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:600;
+}
+.tc-rating-wrap i{color:var(--gold);font-size:.75rem}
+ 
+.tc-fav{
+  position:absolute;bottom:1rem;right:1rem;
+  width:34px;height:34px;border-radius:50%;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(8px);
+  border:none;color:var(--white);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;transition:all .25s;
+}
+.tc-fav:hover,.tc-fav.faved{background:var(--rose)}
+ 
+.tc-body{padding:1.4rem}
+.tc-location{
+  display:flex;align-items:center;gap:.3rem;
+  color:var(--muted);font-size:.78rem;margin-bottom:.5rem;
+}
+.tc-location i{color:var(--teal);font-size:.85rem}
+.tc-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:700;line-height:1.3;margin-bottom:.8rem;
+}
+.tc-meta{display:flex;gap:1rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.tc-meta-item{
+  display:flex;align-items:center;gap:.3rem;
+  color:var(--muted2);font-size:.76rem;
+}
+.tc-meta-item i{color:var(--muted);font-size:.8rem}
+.tc-divider{height:1px;background:var(--border);margin:1rem 0}
+.tc-footer{display:flex;align-items:center;justify-content:space-between}
+.tc-price-wrap{}
+.tc-old-price{font-size:.8rem;color:var(--muted);text-decoration:line-through;margin-bottom:.1rem}
+.tc-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.7rem;font-weight:700;color:var(--gold);line-height:1;
+}
+.tc-price small{font-family:'Outfit',sans-serif;font-size:.72rem;color:var(--muted);font-weight:400}
+.tc-book{
+  background:var(--gold);color:var(--ink);
+  border:none;padding:.55rem 1.4rem;border-radius:8px;
+  font-weight:700;font-size:.82rem;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:all .25s;
+}
+.tc-book:hover{background:var(--gold2);transform:scale(1.05)}
+ 
+.tc-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tc-tag{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--muted2);padding:.2rem .6rem;border-radius:5px;
+  font-size:.68rem;font-weight:500;
+}
+ 
+
+#features{
+  background:linear-gradient(135deg,rgba(18,168,155,.08) 0%,rgba(212,168,67,.06) 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:4rem 5rem;
+}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
+.feat-item{display:flex;align-items:flex-start;gap:1.2rem}
+.feat-icon{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;color:var(--gold);transition:all .3s;
+}
+.feat-item:hover .feat-icon{background:var(--gold);color:var(--ink);transform:scale(1.1)}
+.feat-text{}
+.feat-title{font-weight:700;font-size:.9rem;margin-bottom:.3rem}
+.feat-desc{color:var(--muted);font-size:.8rem;line-height:1.6}
+ 
+
+#categories{background:var(--ink)}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:1rem;margin-top:2.5rem}
+.cat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.6rem 1rem;text-align:center;
+  cursor:pointer;transition:all .3s;
+}
+.cat-card:hover{
+  background:rgba(212,168,67,.08);border-color:rgba(212,168,67,.3);
+  transform:translateY(-5px);
+}
+.cat-card.active{background:rgba(212,168,67,.12);border-color:var(--gold)}
+.cat-icon{font-size:2rem;margin-bottom:.8rem;display:block}
+.cat-name{font-weight:600;font-size:.85rem;margin-bottom:.3rem}
+.cat-count{font-size:.72rem;color:var(--muted)}
+ 
+
+#deals{background:#060c14}
+.deals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;margin-top:2.5rem}
+.deal-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;transition:all .3s;
+  position:relative;
+}
+.deal-card:hover{transform:translateY(-5px);border-color:rgba(212,168,67,.25)}
+.deal-img{width:100%;height:160px;object-fit:cover}
+.deal-body{padding:1.2rem}
+.deal-off{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--rose);color:var(--white);
+  padding:.3rem .7rem;border-radius:6px;
+  font-size:.75rem;font-weight:800;
+}
+.deal-expires{
+  display:flex;align-items:center;gap:.3rem;
+  font-size:.72rem;color:var(--rose);margin-bottom:.5rem;
+}
+.deal-expires i{font-size:.8rem}
+.deal-title{font-weight:700;font-size:.92rem;margin-bottom:.8rem;line-height:1.3}
+.deal-row{display:flex;align-items:center;justify-content:space-between}
+.deal-price-old{font-size:.78rem;color:var(--muted);text-decoration:line-through;margin-right:.4rem}
+.deal-price-new{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--gold)}
+.deal-grab{
+  background:transparent;border:1px solid var(--gold);
+  color:var(--gold);padding:.4rem 1rem;border-radius:7px;
+  font-size:.78rem;font-weight:700;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:all .25s;
+}
+.deal-grab:hover{background:var(--gold);color:var(--ink)}
+ 
+.countdown{display:flex;gap:.6rem;margin-bottom:.6rem}
+.cd-unit{text-align:center}
+.cd-num{
+  display:block;background:rgba(201,79,95,.15);
+  border:1px solid rgba(201,79,95,.3);
+  color:var(--rose);font-weight:700;font-size:1rem;
+  width:36px;height:36px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+}
+.cd-label{font-size:.58rem;color:var(--muted);text-transform:uppercase;margin-top:.2rem;display:block}
+ 
+
+#testimonials{background:var(--ink)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-top:2.5rem}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:1.8rem;transition:all .3s;
+}
+.testi-card:hover{border-color:rgba(212,168,67,.2);transform:translateY(-4px)}
+.testi-stars{display:flex;gap:.2rem;margin-bottom:1rem}
+.testi-stars i{color:var(--gold);font-size:.9rem}
+.testi-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;line-height:1.6;
+  color:rgba(255,255,255,.85);margin-bottom:1.4rem;
+}
+.testi-author{display:flex;align-items:center;gap:.8rem}
+.testi-avatar{
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.88rem;color:var(--ink);flex-shrink:0;
+}
+.testi-name{font-weight:700;font-size:.88rem}
+.testi-loc{font-size:.74rem;color:var(--muted);margin-top:.1rem}
+.testi-tour{font-size:.72rem;color:var(--teal);margin-top:.1rem}
+.testi-img{
+  width:100%;height:120px;object-fit:cover;
+  border-radius:10px;margin-bottom:1rem;
+}
+ 
+#guides{background:#060c14}
+.guides-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.4rem;margin-top:2.5rem}
+.guide-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:1.5rem;text-align:center;
+  transition:all .3s;
+}
+.guide-card:hover{border-color:rgba(212,168,67,.25);transform:translateY(-4px)}
+.guide-avatar{
+  width:80px;height:80px;border-radius:50%;object-fit:cover;
+  margin:0 auto 1rem;display:block;
+  border:3px solid rgba(212,168,67,.3);
+}
+.guide-name{font-weight:700;font-size:.95rem;margin-bottom:.2rem}
+.guide-role{font-size:.78rem;color:var(--teal);margin-bottom:.6rem}
+.guide-langs{display:flex;justify-content:center;gap:.3rem;margin-bottom:.8rem;flex-wrap:wrap}
+.guide-lang{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  padding:.2rem .5rem;border-radius:4px;font-size:.65rem;color:var(--muted2);
+}
+.guide-rating{display:flex;align-items:center;justify-content:center;gap:.4rem;margin-bottom:.6rem}
+.guide-rating i{color:var(--gold);font-size: .8rem}
+.guide-rating span{font-size:.82rem;font-weight:600}
+.guide-tours{font-size:.72rem;color:var(--muted);margin-top:.2rem}
+.guide-btn{
+  width:100%;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.25);
+  color:var(--gold);padding:.5rem;border-radius:8px;
+  font-size:.8rem;font-weight:600;cursor:pointer;
+  font-family:'Outfit',sans-serif;transition:all .25s;margin-top:.8rem;
+}
+.guide-btn:hover{background:var(--gold);color:var(--ink)}
+ 
+
+#newsletter{
+  background:linear-gradient(135deg,#0d1a2e 0%,#0a1f1c 100%);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:5rem;text-align:center;
+}
+.nl-box{max-width:600px;margin:0 auto}
+.nl-icon{font-size:3rem;margin-bottom:1rem;display:block}
+.nl-form{display:flex;gap:.8rem;margin-top:2rem;flex-wrap:wrap}
+.nl-input{
+  flex:1;min-width:200px;background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);color:var(--white);
+  padding:.9rem 1.3rem;border-radius:10px;font-size:.9rem;
+  outline:none;transition:border-color .25s;font-family:'Outfit',sans-serif;
+}
+.nl-input:focus{border-color:var(--gold)}
+.nl-input::placeholder{color:var(--muted)}
+.nl-btn{
+  background:var(--gold);color:var(--ink);
+  border:none;padding:.9rem 2.2rem;border-radius:10px;
+  font-weight:700;font-size:.9rem;cursor:pointer;
+  font-family:'Outfit',sans-serif;white-space:nowrap;
+  transition:all .25s;
+}
+.nl-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.nl-perks{display:flex;justify-content:center;gap:2rem;margin-top:1.5rem;flex-wrap:wrap}
+.nl-perk{display:flex;align-items:center;gap:.4rem;font-size:.78rem;color:var(--muted)}
+.nl-perk i{color:var(--teal)}
+ 
+
+footer{background:#04080d;padding:4.5rem 5rem 2rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.fb-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--gold);margin-bottom:.8rem}
+.fb-desc{color:var(--muted);font-size:.85rem;line-height:1.7;max-width:240px;margin-bottom:1.2rem}
+.fb-socials{display:flex;gap:.6rem;flex-wrap:wrap}
+.fb-soc{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  color:var(--muted);display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;text-decoration:none;transition:all .25s;
+}
+.fb-soc:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.fc-col h4{font-weight:700;font-size:.88rem;margin-bottom:1.2rem;color:var(--white)}
+.fc-col ul{list-style:none}
+.fc-col ul li{margin-bottom:.55rem}
+.fc-col ul li a{color:var(--muted);text-decoration:none;font-size:.85rem;transition:color .25s}
+.fc-col ul li a:hover{color:var(--gold)}
+.footer-badges{display:flex;gap:.8rem;margin-top:1.2rem;flex-wrap:wrap}
+.fb-badge{
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  border-radius:8px;padding:.5rem 1rem;font-size:.72rem;color:var(--muted);
+  display:flex;align-items:center;gap:.4rem;
+}
+.fb-badge i{color:var(--gold)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:1.5rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{font-size:.8rem;color:var(--muted)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.8rem;color:var(--muted);text-decoration:none;transition:color .25s}
+.footer-links a:hover{color:var(--gold)}
+ 
+
+.modal-backdrop{
+  display:none;position:fixed;inset:0;z-index:99999;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(10px);
+  align-items:center;justify-content:center;padding:1rem;
+}
+.modal-backdrop.open{display:flex}
+.modal-wrap{
+  background:#0d1520;border:1px solid rgba(212,168,67,.2);
+  border-radius:24px;width:100%;max-width:560px;
+  max-height:90vh;overflow-y:auto;position:relative;
+  animation:popIn .3s ease;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.93)}to{opacity:1;transform:scale(1)}}
+.modal-header{
+  background:linear-gradient(135deg,#0d1a2e,#0a1f1c);
+  padding:2rem 2.5rem 1.5rem;border-bottom:1px solid var(--border);
+  border-radius:24px 24px 0 0;
+}
+.modal-close{
+  position:absolute;top:1.2rem;right:1.2rem;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.08);border:none;color:var(--white);
+  font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .2s;
+}
+.modal-close:hover{background:rgba(201,79,95,.3)}
+.modal-tour-badge{
+  background:rgba(212,168,67,.12);border:1px solid rgba(212,168,67,.25);
+  color:var(--gold);padding:.3rem .8rem;border-radius:5px;
+  font-size:.72rem;font-weight:700;letter-spacing:.5px;display:inline-block;margin-bottom:.8rem;
+}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:700;margin-bottom:.2rem;
+}
+.modal-sub{color:var(--muted);font-size:.88rem}
+ 
+.modal-body{padding:2rem 2.5rem}
+.mform-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.mform-group{margin-bottom:1rem}
+.mform-group label{
+  display:block;font-size:.72rem;color:var(--muted);
+  font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.45rem;
+}
+.mform-group input,.mform-group select,.mform-group textarea{
+  width:100%;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);color:var(--white);
+  padding:.72rem 1rem;border-radius:10px;font-size:.88rem;
+  outline:none;transition:all .25s;font-family:'Outfit',sans-serif;
+}
+.mform-group input:focus,.mform-group select:focus{border-color:var(--gold);background:rgba(212,168,67,.05)}
+.mform-group textarea{resize:vertical;min-height:80px}
+.mform-group select option,.mform-group input::placeholder{color:var(--muted)}
+.mform-group select option{background:#0d1520}
+ 
+.price-summary{
+  background:rgba(212,168,67,.06);border:1px solid rgba(212,168,67,.15);
+  border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;
+}
+.ps-row{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:.5rem}
+.ps-row:last-child{margin-bottom:0;font-weight:700;color:var(--gold);font-size:.95rem;border-top:1px solid rgba(212,168,67,.15);padding-top:.5rem;margin-top:.5rem}
+ 
+.pay-methods{display:flex;gap:.6rem;margin-bottom:1.2rem;flex-wrap:wrap}
+.pay-method{
+  flex:1;min-width:100px;background:rgba(255,255,255,.04);
+  border:1px solid var(--border);border-radius:8px;
+  padding:.6rem .8rem;text-align:center;cursor:pointer;transition:all .25s;
+  font-size:.75rem;font-weight:500;color:var(--muted2);
+}
+.pay-method:hover,.pay-method.active{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,.08)}
+.pay-method i{display:block;font-size:1.2rem;margin-bottom:.2rem}
+ 
+.modal-submit{
+  width:100%;background:var(--gold);color:var(--ink);
+  border:none;padding:1rem;border-radius:12px;
+  font-weight:700;font-size:1rem;cursor:pointer;
+  font-family:'Outfit',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:all .25s;
+}
+.modal-submit:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,168,67,.3)}
+ 
+.modal-success{display:none;text-align:center;padding:3rem 2rem}
+.modal-success.show{display:block}
+.success-anim{font-size:4rem;margin-bottom:1.2rem;animation:bounce .5s ease}
+@keyframes bounce{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
+.success-title{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;margin-bottom:.5rem}
+.success-msg{color:var(--muted2);font-size:.9rem;line-height:1.6}
+ 
+
+#scrollBtn{
+  position:fixed;bottom:2rem;right:2rem;z-index:9998;
+  width:48px;height:48px;border-radius:12px;
+  background:var(--gold);color:var(--ink);
+  border:none;font-size:1.1rem;cursor:pointer;
+  display:none;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(212,168,67,.4);transition:transform .2s;
+}
+#scrollBtn:hover{transform:translateY(-3px)}
+#scrollBtn.vis{display:flex}
+ 
+.chat-widget{
+  position:fixed;bottom:2rem;left:2rem;z-index:9998;
+}
+.chat-btn{
+  width:54px;height:54px;border-radius:50%;
+  background:var(--teal);color:var(--white);
+  border:none;font-size:1.3rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(18,168,155,.4);transition:all .3s;
+  position:relative;
+}
+.chat-btn:hover{transform:scale(1.1)}
+.chat-pulse{
+  position:absolute;top:0;right:0;
+  width:14px;height:14px;border-radius:50%;
+  background:#22d36a;border:2px solid var(--ink);
+}
+.chat-popup{
+  position:absolute;bottom:65px;left:0;
+  width:280px;background:#0d1520;
+  border:1px solid var(--border);border-radius:16px;
+  padding:1.2rem;display:none;
+  box-shadow:0 20px 50px rgba(0,0,0,.5);
+  animation:popIn .3s ease;
+}
+.chat-popup.show{display:block}
+.cp-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;margin-bottom:.8rem}
+.cp-avatar{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.cp-name{font-weight:600;font-size:.85rem}
+.cp-status{font-size:.7rem;color:#22d36a}
+.cp-msg{
+  background:rgba(255,255,255,.06);border-radius:10px;
+  padding:.8rem 1rem;font-size:.82rem;line-height:1.5;
+  color:rgba(255,255,255,.85);margin-bottom:1rem;
+}
+.cp-input{display:flex;gap:.5rem}
+.cp-text{
+  flex:1;background:rgba(255,255,255,.07);
+  border:1px solid var(--border);color:var(--white);
+  padding:.6rem .8rem;border-radius:8px;
+  font-size:.8rem;outline:none;font-family:'Outfit',sans-serif;
+}
+.cp-send{
+  background:var(--teal);color:var(--white);
+  border:none;width:34px;height:34px;border-radius:8px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .25s;
+}
+.cp-send:hover{background:var(--teal2)}
+ 
+
+@media(max-width:1200px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  #nav{padding:0 2rem}
+  .sec,#search,#newsletter,footer{padding-left:2rem;padding-right:2rem}
+  .search-grid{grid-template-columns:1fr 1fr;gap:.8rem}
+  .dest-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .dest-card.big{grid-row:auto}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media(max-width:768px){
+  .nav-center{display:none}
+  .hamburger{display:block}
+  .hero-inner{padding:6rem 2rem 4rem}
+  h1{font-size:2.8rem}
+  .search-grid{grid-template-columns:1fr}
+  .dest-grid{grid-template-columns:1fr}
+  .mform-row{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  #newsletter{padding:3rem 2rem}
+  .nl-form{flex-direction:column}
+}
+</style>
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<link href="./site-enhance.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="./icons-fix.css" rel="stylesheet"/>
+</head>
+<body class="premium-page">
+
+<nav id="nav">
+  <a href="./home.html" class="logo-link"><div class="logo"><span class="logo-dot"></span>Sky<span style="color:#fff">Wander</span></div></a>
+  <ul class="nav-center">
+    <li><a href="#destinations" class="active">Manzillar</a></li>
+    <li><a href="#tours">Turlar</a></li>
+    <li><a href="#deals">Takliflar</a></li>
+    <li><a href="#categories">Sayohat Turi</a></li>
+    <li><a href="#guides">Gidlar</a></li>
+    <li><a href="#testimonials">Sharhlar</a></li>
+  </ul>
+  <div class="nav-pages">
+    <a href="./home.html">Bosh</a>
+    <a href="./travel.html">Sayohat</a>
+    <a href="./premium.html">Premium</a>
+  </div>
+  <div class="nav-right">
+    <button class="nav-login">Kirish</button>
+    <button class="nav-signup" onclick="openModal('Premium A\'zo')"><i class="fa-solid fa-user-plus"></i> Ro'yxatdan O'tish</button>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+ 
+
+<section id="hero">
+  <div class="hero-bg-mesh">
+    <div class="mesh-blob blob1"></div>
+    <div class="mesh-blob blob2"></div>
+    <div class="mesh-blob blob3"></div>
+  </div>
+  <canvas id="particles" style="position:absolute;inset:0;pointer-events:none"></canvas>
+ 
+  <div class="hero-inner" data-aos="fade-up" data-aos-duration="900">
+    <div class="hero-left">
+      <div class="hero-eyebrow"><i class="fa-solid fa-globe"></i> 200+ Mamlakat &bull; 10,000+ Tur &bull; Onlayn Bron</div>
+      <h1>Dunyo Sizning<br><span class="accent">Orzuingiz</span>ni<br><span class="accent2">Kutmoqda</span></h1>
+      <p class="hero-desc">Premium sayohat tajribasini kashf eting. Aviabilet, ekskursiyalar, mehmonxonalar va maxsus tour paketlarini eng yaxshi narxlarda bron qiling — bir platformada.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="document.getElementById('search').scrollIntoView({behavior:'smooth'})">
+          <i class="fa-solid fa-magnifying-glass"></i> Bilet Qidirish
+        </button>
+        <button class="btn-ghost" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">
+          <i class="fa-solid fa-circle-play"></i> Turlarni Ko'rish
+        </button>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-item">
+          <div>
+            <div class="trust-num">80K+</div>
+            <div class="trust-label">Mamnun<br>Mijozlar</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div>
+            <div class="trust-num">200+</div>
+            <div class="trust-label">Mamlakatlar<br>Va Shaharlar</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div>
+            <div class="trust-num">10K+</div>
+            <div class="trust-label">Faol<br>Tour Paketlar</div>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div>
+            <div class="trust-num">4.97★</div>
+            <div class="trust-label">O'rtacha<br>Reyting</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="floating-card fc-main">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali" class="fc-img"/>
+        <div class="fc-tag">🔥 Bestseller</div>
+        <div class="fc-title">Bali Oroli</div>
+        <div class="fc-meta">
+          <div class="fc-price">$899<small style="font-size:.65rem;color:var(--muted);font-family:'Outfit',sans-serif">/kishi</small></div>
+          <div class="fc-rating"><i class="fa-solid fa-star"></i> 4.9 (328 sharh)</div>
+        </div>
+      </div>
+      <div class="floating-card fc-small">
+        <div class="fc-small-content">
+          <div class="fc-small-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div>
+            <div class="fc-small-label">Tezkor Bron</div>
+            <div class="fc-small-val">2 daqiqada</div>
+            <div class="fc-small-sub">✓ Darhol tasdiqlash</div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-card fc-tiny">
+        <div class="fc-tiny-content">
+          <div class="fc-tiny-avatar">ZA</div>
+          <div class="fc-tiny-text">
+            <div class="fc-tiny-name">Zulfiya A.</div>
+            <div class="fc-tiny-msg">Bali safari ajoyib edi!</div>
+            <div class="fc-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<div id="search">
+  <div style="max-width:1400px;margin:0 auto;padding:0 5rem">
+    <div class="search-panel">
+      <div class="search-tabs">
+        <button class="stab active" onclick="setTab(this,'flight')"><i class="fa-solid fa-plane"></i> Aviabilet</button>
+        <button class="stab" onclick="setTab(this,'tour')"><i class="fa-solid fa-map"></i> Tour Paket</button>
+        <button class="stab" onclick="setTab(this,'hotel')"><i class="fa-solid fa-hotel"></i> Mehmonxona</button>
+        <button class="stab" onclick="setTab(this,'transfer')"><i class="fa-solid fa-car"></i> Transfer</button>
+        <button class="stab" onclick="setTab(this,'cruise')"><i class="fa-solid fa-water"></i> Kruiz</button>
+        <button class="stab" onclick="setTab(this,'visa')"><i class="fa-solid fa-passport"></i> Viza Yordam</button>
+      </div>
+      <div class="search-grid" id="searchGrid">
+        <div class="sg-group">
+          <label><i class="fa-solid fa-location-dot" style="color:var(--teal)"></i> Qayerdan</label>
+          <input type="text" placeholder="Toshkent (TAS)" id="s-from"/>
+        </div>
+        <div class="sg-group">
+          <label><i class="fa-solid fa-location-dot" style="color:var(--gold)"></i> Qayerga</label>
+          <input type="text" placeholder="Dubai (DXB)" id="s-to"/>
+        </div>
+        <div class="sg-group">
+          <label><i class="fa-solid fa-calendar-days"></i> Jo'nash</label>
+          <input type="date" id="s-dep"/>
+        </div>
+        <div class="sg-group">
+          <label><i class="fa-solid fa-calendar"></i> Qaytish</label>
+          <input type="date" id="s-ret"/>
+        </div>
+        <div class="sg-group">
+          <label><i class="fa-solid fa-users"></i> Yo'lovchilar</label>
+          <select>
+            <option>1 Kishi</option>
+            <option>2 Kishi</option>
+            <option>3 Kishi</option>
+            <option>4 Kishi</option>
+            <option>5+ Kishi</option>
+          </select>
+        </div>
+        <div class="sg-group">
+          <label><i class="fa-solid fa-briefcase"></i> Sinf</label>
+          <select>
+            <option>Econom</option>
+            <option>Premium Econom</option>
+            <option>Business</option>
+            <option>First Class</option>
+          </select>
+        </div>
+        <div class="sg-group">
+          <label>&nbsp;</label>
+          <button class="search-go"><i class="fa-solid fa-magnifying-glass"></i> Qidirish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<section id="features">
+  <div class="feat-grid">
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+      <div class="feat-text">
+        <div class="feat-title">100% Xavfsiz To'lov</div>
+        <div class="feat-desc">SSL + PCI DSS sertifikatlangan tizim. Click, Payme, Visa qabul qilinadi.</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+      <div class="feat-text">
+        <div class="feat-title">Tezkor Bron — 2 Daqiqa</div>
+        <div class="feat-desc">Darhol elektron bilet. Qo'shimcha hujjat kerak emas.</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+      <div class="feat-text">
+        <div class="feat-title">24/7 Qo'llab-quvvatlash</div>
+        <div class="feat-desc">Uz, Ru, En tillarida mutaxassislar doim tayyor.</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-tag"></i></div>
+      <div class="feat-text">
+        <div class="feat-title">Narx Kafolati</div>
+        <div class="feat-desc">Arzonroq topsangiz, farqni qaytaramiz. Bizdan yaxshisi yo'q.</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-rotate"></i></div>
+      <div class="feat-text">
+        <div class="feat-title">Bepul Bekor Qilish</div>
+        <div class="feat-desc">Ko'pchilik turlar uchun 48 soatgacha bepul bekor qilish.</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <div class="feat-icon"><i class="fa-solid fa-passport"></i></div>
+      <div class="feat-text">
+        <div class="feat-title">Viza Yordam</div>
+        <div class="feat-desc">Hujjatlar tayyorlash, apostil va tarjima xizmatlari.</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="categories" class="sec">
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div class="sec-tag" style="text-align:center">ðŸ—‚ Sayohat Turlari</div>
+    <div class="sec-title" style="text-align:center">O'z <em>Uslubingizni</em> Tanlang</div>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card active" onclick="catFilter(this,'Hammasi')">
+      <span class="cat-icon">🌍</span>
+      <div class="cat-name">Hammasi</div>
+      <div class="cat-count">10,240 tur</div>
+    </div>
+    <div class="cat-card" onclick="catFilter(this,'Dengiz')">
+      <span class="cat-icon">⛷️</span>
+      <div class="cat-name">Sport</div>
+      <div class="cat-count">340 tur</div>
+    </div>
+  </div>
+</section>
+ 
+<section id="destinations" class="sec" style="padding-top:2rem">
+  <div class="dest-header">
+    <div>
+      <div class="sec-tag">🌍 Mashhur Manzillar</div>
+      <div class="sec-title">Eng Ko'p <em>Tanlangan</em><br>Yo'nalishlar</div>
+    </div>
+    <div>
+      <div class="filter-pills">
+        <button class="fpill active" onclick="destFilter(this,'Hammasi')">Hammasi</button>
+        <button class="fpill" onclick="destFilter(this,'Osiyo')">Osiyo</button>
+        <button class="fpill" onclick="destFilter(this,'Yevropa')">Yevropa</button>
+        <button class="fpill" onclick="destFilter(this,'Yaqin Sharq')">Yaqin Sharq</button>
+        <button class="fpill" onclick="destFilter(this,'Amerika')">Amerika</button>
+        <button class="fpill" onclick="destFilter(this,'Afrika')">Afrika</button>
+      </div>
+    </div>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card big" onclick="openModal('Dubai — Oltin Shahar')">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80" alt="Dubai"/>
+      <div class="dest-grad"></div>
+      <button class="dest-wishlist" onclick="toggleWish(event,this)"><i class="fa-regular fa-heart"></i></button>
+      <div class="dest-info">
+        <div class="dest-ctry">🇦🇪 BAA</div>
+        <div class="dest-city">Dubai</div>
+        <div class="dest-row">
+          <div class="dest-price">dan <strong>$299</strong>/kishi</div>
+          <div class="dest-pill">⭐ 4.9</div>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Istanbul — Ikki Qit\'a Shahri')">
+      <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&q=80" alt="Istanbul"/>
+      <div class="dest-grad"></div>
+      <button class="dest-wishlist" onclick="toggleWish(event,this)"><i class="fa-regular fa-heart"></i></button>
+      <div class="dest-info">
+        <div class="dest-ctry">🇹🇷 Turkiya</div>
+        <div class="dest-city">Istanbul</div>
+        <div class="dest-row">
+          <div class="dest-price">dan <strong>$199</strong>/kishi</div>
+          <div class="dest-pill">⭐ 4.8</div>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Maldiv — Jannat Orollari')">
+      <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&q=80" alt="Maldives"/>
+      <div class="dest-grad"></div>
+      <button class="dest-wishlist" onclick="toggleWish(event,this)"><i class="fa-regular fa-heart"></i></button>
+      <div class="dest-info">
+        <div class="dest-ctry">🇲🇻 Maldiv</div>
+        <div class="dest-city">Maldive</div>
+        <div class="dest-row">
+          <div class="dest-price">dan <strong>$799</strong>/kishi</div>
+          <div class="dest-pill">💎 Luxury</div>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Paris — Muhabbat Shahri')">
+      <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80" alt="Paris"/>
+      <div class="dest-grad"></div>
+      <button class="dest-wishlist" onclick="toggleWish(event,this)"><i class="fa-regular fa-heart"></i></button>
+      <div class="dest-info">
+        <div class="dest-ctry">🇫🇷 Fransiya</div>
+        <div class="dest-city">Paris</div>
+        <div class="dest-row">
+          <div class="dest-price">dan <strong>$459</strong>/kishi</div>
+          <div class="dest-pill">❤️ Romantic</div>
+        </div>
+      </div>
+    </div>
+    <div class="dest-card" onclick="openModal('Tokyo — Kelajak Shahri')">
+      <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80" alt="Tokyo"/>
+      <div class="dest-grad"></div>
+      <button class="dest-wishlist" onclick="toggleWish(event,this)"><i class="fa-regular fa-heart"></i></button>
+      <div class="dest-info">
+        <div class="dest-ctry">ðŸ‡¯ðŸ‡µ Yaponiya</div>
+        <div class="dest-city">Tokyo</div>
+        <div class="dest-row">
+          <div class="dest-price">dan <strong>$649</strong>/kishi</div>
+          <div class="dest-pill">🌸 Yangi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:2rem">
+    <button class="btn-ghost" style="display:inline-flex">Barcha Manzillarni Ko'rish <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+ 
+<section id="tours" class="sec" style="background:#060c14">
+  <div class="tours-header">
+    <div>
+      <div class="sec-tag">🗺️ Tour Paketlar</div>
+      <div class="sec-title">Eng Ko'p <em>Sotilgan</em><br>Turlar</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+      <select class="sort-select" onchange="sortTours(this.value)">
+        <option value="pop">🔥 Mashhurlik bo'yicha</option>
+        <option value="price-asc">ðŸ’° Narx: Arzondan</option>
+        <option value="price-desc">💎 Narx: Qimmatdan</option>
+        <option value="rating">⭐ Reyting bo'yicha</option>
+        <option value="duration">ðŸ“… Davomiylik bo'yicha</option>
+      </select>
+      <button class="btn-ghost" style="padding:.5rem 1.4rem;font-size:.85rem" onclick="openModal('Maxsus Tur So\'rovi')">
+        <i class="fa-solid fa-sliders"></i> Filtr
+      </button>
+    </div>
+  </div>
+  <div class="tours-grid" id="toursGrid">
+ 
+    
+    <div class="tour-card" onclick="openModal('Bali — Xudolar Oroli 7 Kunlik Safari')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali"/>
+        <span class="tc-badge badge-hot">🔥 Bestseller</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.9 (328)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Bali, Indoneziya</div>
+        <div class="tc-title">Bali Oroli 7 Kunlik Safari</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Dengiz</span>
+          <span class="tc-tag">Madaniyat</span>
+          <span class="tc-tag">Spa</span>
+          <span class="tc-tag">Guruch Dalalari</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 7 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 12</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 4★ Hotel</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$1,199</div>
+            <div class="tc-price">$899 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Bali — Xudolar Oroli 7 Kunlik Safari')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Istanbul & Kapadokiya 5 Kunlik Ekskursiya')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1589561253898-768105ca91a8?w=600&q=80" alt="Istanbul"/>
+        <span class="tc-badge badge-lux">✨ Premium</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.8 (214)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Istanbul, Turkiya</div>
+        <div class="tc-title">Istanbul & Kapadokiya 5 Kunlik Ekskursiya</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Madaniy</span>
+          <span class="tc-tag">Sharmandalik</span>
+          <span class="tc-tag">Aerostat</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 5 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 20</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 5★ Hotel</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$699</div>
+            <div class="tc-price">$549 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Istanbul & Kapadokiya 5 Kunlik Ekskursiya')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Yaponiya Sakarasi — Tokyo & Kyoto 10 Kun')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600&q=80" alt="Japan"/>
+        <span class="tc-badge badge-new">🌸 Yangi</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 5.0 (87)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Tokio, Yaponiya</div>
+        <div class="tc-title">Yaponiya Sakarasi — Tokyo & Kyoto 10 Kun</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Madaniy</span>
+          <span class="tc-tag">Texnologiya</span>
+          <span class="tc-tag">Gurme</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 10 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 15</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 4★ Ryokan</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$1,599</div>
+            <div class="tc-price">$1,299 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Yaponiya Sakarasi — Tokyo & Kyoto 10 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Misr Sirlari — Piramidalar & Nil Kruizi 8 Kun')">
+      <div class="tc-img-wrap">
+        <img src="./image copy 2.png" alt="">
+        <span class="tc-badge" style="background:#8B6914;color:#fff">🏛 Tarixiy</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.7 (193)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Qohira, Misr</div>
+        <div class="tc-title">Misr Sirlari — Piramidalar & Nil Kruizi 8 Kun</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Tarix</span>
+          <span class="tc-tag">Arxeologiya</span>
+          <span class="tc-tag">Kruiz</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 8 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 25</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 4★ Hotel</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$899</div>
+            <div class="tc-price">$699 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Misr Sirlari — Piramidalar & Nil Kruizi 8 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Shveytsariya Alps — Trekking & Muzliklar 6 Kun')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600&q=80" alt="Swiss"/>
+        <span class="tc-badge" style="background:#2d7a4f;color:#fff">” Tabiat</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.9 (142)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Bern, Shveytsariya</div>
+        <div class="tc-title">Shveytsariya Alps — Trekking & Muzliklar 6 Kun</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Trekking</span>
+          <span class="tc-tag">Tabiat</span>
+          <span class="tc-tag">Kichik Guruh</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 6 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 10</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> Chalet</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$1,399</div>
+            <div class="tc-price">$1,099 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Shveytsariya Alps — Trekking & Muzliklar 6 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Maldiv Honeymoon — Over Water Villa 5 Kun')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=600&q=80" alt="Maldives"/>
+        <span class="tc-badge badge-lux">💎 Luxury</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 5.0 (76)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Malé, Maldiv</div>
+        <div class="tc-title">Maldiv Honeymoon — Over Water Villa 5 Kun</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Honeymoon</span>
+          <span class="tc-tag">Dengiz</span>
+          <span class="tc-tag">Spa</span>
+          <span class="tc-tag">All Inclusive</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 5 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Juftlar</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 5★ Resort</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$2,499</div>
+            <div class="tc-price">$1,899 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Maldiv Honeymoon — Over Water Villa 5 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Tailand — Bangkok & Phuket 9 Kun')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&q=80" alt="Thailand"/>
+        <span class="tc-badge badge-hot">🔥 Trend</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.8 (256)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Bangkok & Phuket, Tailand</div>
+        <div class="tc-title">Tailand — Bangkok & Phuket 9 Kunlik Sayohat</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Dengiz</span>
+          <span class="tc-tag">Madaniyat</span>
+          <span class="tc-tag">Gurme</span>
+          <span class="tc-tag">Temple</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 9 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 18</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 4★ Hotel</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$1,099</div>
+            <div class="tc-price">$849 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Tailand — Bangkok & Phuket 9 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Gretsiya — Santorini & Mykonos 7 Kun')">
+      <div class="tc-img-wrap">
+        <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?w=600&q=80" alt="Greece"/>
+        <span class="tc-badge badge-new">✨ Yangi</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.9 (118)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Santorini, Gretsiya</div>
+        <div class="tc-title">Gretsiya — Santorini & Mykonos 7 Kunlik Safari</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Dengiz</span>
+          <span class="tc-tag">Romantic</span>
+          <span class="tc-tag">Tarix</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 7 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 16</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> 5★ Hotel</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$1,299</div>
+            <div class="tc-price">$979 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Gretsiya — Santorini & Mykonos 7 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="tour-card" onclick="openModal('Marrakesh — Sahro Safariga 6 Kun')">
+      <div class="tc-img-wrap">
+        <img src="./image copy.png" alt="Morocco"/>
+        <span class="tc-badge badge-eco">🌿 Ekotur</span>
+        <div class="tc-rating-wrap"><i class="fa-solid fa-star"></i> 4.7 (94)</div>
+        <button class="tc-fav" onclick="toggleFav(event,this)"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="tc-body">
+        <div class="tc-location"><i class="fa-solid fa-location-dot"></i> Marrakesh, Marokko</div>
+        <div class="tc-title">Marrakesh — Sahro & Medina Safariga 6 Kun</div>
+        <div class="tc-tags">
+          <span class="tc-tag">Safari</span>
+          <span class="tc-tag">Madaniyat</span>
+          <span class="tc-tag">Cho'l</span>
+        </div>
+        <div class="tc-meta">
+          <span class="tc-meta-item"><i class="fa-solid fa-calendar-days"></i> 6 kun</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-users"></i> Maks 14</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+          <span class="tc-meta-item"><i class="fa-solid fa-hotel"></i> Riad</span>
+        </div>
+        <div class="tc-divider"></div>
+        <div class="tc-footer">
+          <div class="tc-price-wrap">
+            <div class="tc-old-price">$849</div>
+            <div class="tc-price">$649 <small>/kishi</small></div>
+          </div>
+          <button class="tc-book" onclick="event.stopPropagation();openModal('Marrakesh — Sahro & Medina Safariga 6 Kun')">Band Qil</button>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div style="text-align:center;margin-top:2.5rem">
+    <button class="btn-ghost" style="display:inline-flex">Barcha Turlarni Ko'rish (10,240+) <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+</section>
+ 
+<section id="deals" class="sec" style="background:var(--ink)">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:.5rem;flex-wrap:wrap;gap:1rem">
+    <div>
+      <div class="sec-tag">âš¡ Chegirmalar</div>
+      <div class="sec-title">Vaqtinchalik <em>Maxsus</em><br>Takliflar</div>
+    </div>
+    <button class="btn-ghost" style="display:inline-flex;font-size:.85rem">Barcha Takliflar <i class="fa-solid fa-arrow-right"></i></button>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=80" alt="deal" class="deal-img"/>
+      <div class="deal-off">-35%</div>
+      <div class="deal-body">
+        <div class="deal-expires"><i class="fa-solid fa-clock"></i> Taklif tugaydi:</div>
+        <div class="countdown" id="cd1"></div>
+        <div class="deal-title">Bangkok + Pattaya 7 Kun — Yozgi Chegirma!</div>
+        <div class="deal-row">
+          <div>
+            <span class="deal-price-old">$1,299</span>
+            <span class="deal-price-new">$849</span>
+          </div>
+          <button class="deal-grab" onclick="openModal('Bangkok + Pattaya 7 Kun — Yozgi Chegirma')">Qo'lga Ol!</button>
+        </div>
+      </div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500&q=80" alt="deal" class="deal-img"/>
+      <div class="deal-off">-40%</div>
+      <div class="deal-body">
+        <div class="deal-expires"><i class="fa-solid fa-clock"></i> Taklif tugaydi:</div>
+        <div class="countdown" id="cd2"></div>
+        <div class="deal-title">New York — Manhattan City 5 Kun! Biznes Klass.</div>
+        <div class="deal-row">
+          <div>
+            <span class="deal-price-old">$2,100</span>
+            <span class="deal-price-new">$1,260</span>
+          </div>
+          <button class="deal-grab" onclick="openModal('New York — Manhattan City 5 Kun')">Qo'lga Ol!</button>
+        </div>
+      </div>
+    </div>
+    <div class="deal-card">
+      <img src="./image.png" alt="deal" class="deal-img"/>
+      <div class="deal-off">-30%</div>
+      <div class="deal-body">
+        <div class="deal-expires"><i class="fa-solid fa-clock"></i> Taklif tugaydi:</div>
+        <div class="countdown" id="cd3"></div>
+        <div class="deal-title">Singapur + Bali Kombinatsiyasi — 10 Kunlik Orzular</div>
+        <div class="deal-row">
+          <div>
+            <span class="deal-price-old">$1,799</span>
+            <span class="deal-price-new">$1,259</span>
+          </div>
+          <button class="deal-grab" onclick="openModal('Singapur + Bali Kombinatsiyasi — 10 Kun')">Qo'lga Ol!</button>
+        </div>
+      </div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=500&q=80" alt="deal" class="deal-img"/>
+      <div class="deal-off">-25%</div>
+      <div class="deal-body">
+        <div class="deal-expires"><i class="fa-solid fa-clock"></i> Taklif tugaydi:</div>
+        <div class="countdown" id="cd4"></div>
+        <div class="deal-title">Venetsiya + Rim — Italiya Klassikasi 8 Kun</div>
+        <div class="deal-row">
+          <div>
+            <span class="deal-price-old">$1,400</span>
+            <span class="deal-price-new">$1,050</span>
+          </div>
+          <button class="deal-grab" onclick="openModal('Venetsiya + Rim — Italiya Klassikasi 8 Kun')">Qo'lga Ol!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="guides" class="sec" style="background:#060c14">
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div class="sec-tag" style="text-align:center">ðŸ‘¤ Sayohat Gidlari</div>
+    <div class="sec-title" style="text-align:center">Tajribali <em>Mutaxassislar</em><br>Bilan Sayohat Qiling</div>
+  </div>
+  <div class="guides-grid">
+    <div class="guide-card">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" class="guide-avatar" alt="Guide"/>
+      <div class="guide-name">Timur Rashidov</div>
+      <div class="guide-role">Osiyo Mutaxassisi</div>
+      <div class="guide-langs">
+        <span class="guide-lang">ðŸ‡ºðŸ‡¿ Uzbek</span>
+        <span class="guide-lang">ðŸ‡¬ðŸ‡§ English</span>
+        <span class="guide-lang">ðŸ‡¯ðŸ‡µ Japoncha</span>
+      </div>
+      <div class="guide-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>5.0</span></div>
+      <div class="guide-tours">247 muvaffaqiyatli tur</div>
+      <button class="guide-btn" onclick="openModal('Timur Rashidov bilan Tur Bron')">Bron Qilish</button>
+    </div>
+    <div class="guide-card">
+      <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" class="guide-avatar" alt="Guide"/>
+      <div class="guide-name">Malika Yusupova</div>
+      <div class="guide-role">Yevropa Mutaxassisi</div>
+      <div class="guide-langs">
+        <span class="guide-lang">ðŸ‡ºðŸ‡¿ Uzbek</span>
+        <span class="guide-lang">ðŸ‡·ðŸ‡º Ruscha</span>
+        <span class="guide-lang">🇫🇷 Fransuzcha</span>
+      </div>
+      <div class="guide-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>4.9</span></div>
+      <div class="guide-tours">183 muvaffaqiyatli tur</div>
+      <button class="guide-btn" onclick="openModal('Malika Yusupova bilan Tur Bron')">Bron Qilish</button>
+    </div>
+    <div class="guide-card">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&q=80" class="guide-avatar" alt="Guide"/>
+      <div class="guide-name">Bobur Nazarov</div>
+      <div class="guide-role">Yaqin Sharq Mutaxassisi</div>
+      <div class="guide-langs">
+        <span class="guide-lang">ðŸ‡ºðŸ‡¿ Uzbek</span>
+        <span class="guide-lang">ðŸ‡¸ðŸ‡¦ Arabcha</span>
+        <span class="guide-lang">ðŸ‡¬ðŸ‡§ English</span>
+      </div>
+      <div class="guide-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i><span>4.8</span></div>
+      <div class="guide-tours">312 muvaffaqiyatli tur</div>
+      <button class="guide-btn" onclick="openModal('Bobur Nazarov bilan Tur Bron')">Bron Qilish</button>
+    </div>
+    <div class="guide-card">
+      <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" class="guide-avatar" alt="Guide"/>
+      <div class="guide-name">Shahlo Karimova</div>
+      <div class="guide-role">Amerika Mutaxassisi</div>
+      <div class="guide-langs">
+        <span class="guide-lang">ðŸ‡ºðŸ‡¿ Uzbek</span>
+        <span class="guide-lang">ðŸ‡¬ðŸ‡§ English</span>
+        <span class="guide-lang">ðŸ‡ªðŸ‡¸ Ispancha</span>
+      </div>
+      <div class="guide-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>5.0</span></div>
+      <div class="guide-tours">156 muvaffaqiyatli tur</div>
+      <button class="guide-btn" onclick="openModal('Shahlo Karimova bilan Tur Bron')">Bron Qilish</button>
+    </div>
+  </div>
+</section>
+ 
+<section id="testimonials" class="sec">
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div class="sec-tag" style="text-align:center">💬 Mijozlar Fikri</div>
+    <div class="sec-title" style="text-align:center">Ular Bizni <em>Ishondi</em>,<br>Siz Ham Ishoning</div>
+  </div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=500&q=60" class="testi-img" alt="Bali"/>
+      <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <div class="testi-text">"Bali safari umrimning eng ajoyib tajribasi bo'ldi. Hamma narsa rejalashtirilgan, gid professional va mehribon. SkyWander'dan boshqa joyga bormayman!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#d4a843,#e8c068)">ZA</div>
+        <div>
+          <div class="testi-name">Zulfiya Azimova</div>
+          <div class="testi-loc">📍 Toshkent • 2024 yil May</div>
+          <div class="testi-tour">Bali 7 Kunlik Safari ✈</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <img src="https://images.unsplash.com/photo-1589561253898-768105ca91a8?w=500&q=60" class="testi-img" alt="Istanbul"/>
+      <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <div class="testi-text">"Istanbul & Kapadokiya — so'zlar bilan ifodalab bo'lmaydi. Aerostat parvozi, Bosfor bo'ylab kema, va professional gid. Narx-sifat nisbati ideal!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#12a89b,#0d8c80)">BM</div>
+        <div>
+          <div class="testi-name">Bobur Mirzayev</div>
+          <div class="testi-loc">📍 Samarqand • 2024 yil Aprel</div>
+          <div class="testi-tour">Istanbul & Kapadokiya 5 Kun ✈</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=500&q=60" class="testi-img" alt="Thailand"/>
+      <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <div class="testi-text">"Oilam bilan Tailandga bordik — hammasi mukammal edi! Vizadan tortib transfer va mehmonxonagacha hamma narsani SkyWander hal qildi. Super xizmat!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#c94f5f,#e8687a)">NK</div>
+        <div>
+          <div class="testi-name">Nodira Karimova</div>
+          <div class="testi-loc">📍 Andijon • 2024 yil Mart</div>
+          <div class="testi-tour">Tailand Bangkok + Phuket 9 Kun ✈</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&q=60" class="testi-img" alt="Japan"/>
+      <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <div class="testi-text">"Yaponiya — hayotimni o'zgartirdi. Tokyo va Kyotoning go'zalligi, sakura, ryokan... Hammasi to'liq to'g'ri rejalashtirilgan edi. Rahmat SkyWander!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#8B6914,#d4a843)">AX</div>
+        <div>
+          <div class="testi-name">Aziz Xolmatov</div>
+          <div class="testi-loc">📍 Toshkent • 2024 yil Fevral</div>
+          <div class="testi-tour">Yaponiya Sakarasi 10 Kun ✈</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=500&q=60" class="testi-img" alt="Dubai"/>
+      <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <div class="testi-text">"Dubai safari — luxury darajasida! Burj Khalifa, cho'l safarisi, super mehmonxona... 5 yulduz layoq! Yana albatta qaytaman."</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#2d7a4f,#12a89b)">DY</div>
+        <div>
+          <div class="testi-name">Dilnoza Yusupova</div>
+          <div class="testi-loc">📍 Namangan • 2024 yil Yanvar</div>
+          <div class="testi-tour">Dubai Oltin Shahar 5 Kun ✈</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <img src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=500&q=60" class="testi-img" alt="Maldives"/>
+      <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+      <div class="testi-text">"Honeymoon uchun Maldiv tanlaganimiz hayotimizning eng yaxshi qarori bo'ldi! Over-water villa, kristall suv, romantik kechalar... Perfekt!"</div>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#c94f5f,#d4a843)">RM</div>
+        <div>
+          <div class="testi-name">Ravshan & Madina</div>
+          <div class="testi-loc">📍 Toshkent • 2024 yil Mart</div>
+          <div class="testi-tour">Maldiv Honeymoon 5 Kun ðŸ’‘</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="newsletter">
+  <div class="nl-box">
+    <span class="nl-icon">âœ‰ï¸</span>
+    <div class="sec-tag" style="text-align:center">📩 Yangiliklar</div>
+    <div class="sec-title" style="text-align:center">Maxsus Takliflardan<br><em>Birinchi</em> Bo'lib Xabardor Bo'ling</div>
+    <p style="color:var(--muted2);margin-top:.8rem;font-size:.95rem">Haftasiga bir marta eng arzon aviabiletlar va eksklyuziv chegirmalar emailingizga yuboriladi.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="Email manzilingiz..." id="nlEmail"/>
+      <button class="nl-btn" onclick="nlSub(this)"><i class="fa-solid fa-paper-plane"></i> Obuna</button>
+    </div>
+    <div class="nl-perks">
+      <span class="nl-perk"><i class="fa-solid fa-check"></i> Spam yo'q</span>
+      <span class="nl-perk"><i class="fa-solid fa-check"></i> Istalgan vaqt obunani bekor qilish</span>
+      <span class="nl-perk"><i class="fa-solid fa-check"></i> Maxsus chegirmalar</span>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="fb-logo">Sky<span style="color:#fff">Wander</span></div>
+      <div class="fb-desc">Sayohatni sevuvchilar uchun yaratilgan premium platform. 2019 yildan beri 80,000+ mijozga xizmat ko'rsatamiz.</div>
+      <div class="footer-badges">
+        <div class="fb-badge"><i class="fa-solid fa-shield-halved"></i> SSL Himoyalangan</div>
+        <div class="fb-badge"><i class="fa-solid fa-award"></i> Sertifikatlangan</div>
+      </div>
+      <div class="fb-socials" style="margin-top:1rem">
+        <a class="fb-soc" href="https://www.instagram.com/yuldashevvv_770" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        <a class="fb-soc" href="https://t.me/yuldashevvv_770" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+        <a class="fb-soc" href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a class="fb-soc" href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a class="fb-soc" href="#"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="fc-col">
+      <h4>Yo'nalishlar</h4>
+      <ul>
+        <li><a href="#">Dubai</a></li>
+        <li><a href="#">Istanbul</a></li>
+        <li><a href="#">Maldiv</a></li>
+        <li><a href="#">Tailand</a></li>
+        <li><a href="#">Yaponiya</a></li>
+        <li><a href="#">Gretsiya</a></li>
+        <li><a href="#">Marokko</a></li>
+      </ul>
+    </div>
+    <div class="fc-col">
+      <h4>Xizmatlar</h4>
+      <ul>
+        <li><a href="#">Aviabilet</a></li>
+        <li><a href="#">Tour Paket</a></li>
+        <li><a href="#">Mehmonxona</a></li>
+        <li><a href="#">Viza Yordam</a></li>
+        <li><a href="#">Transfer</a></li>
+        <li><a href="#">Sug'urta</a></li>
+        <li><a href="#">Kruiz</a></li>
+      </ul>
+    </div>
+    <div class="fc-col">
+      <h4>Kompaniya</h4>
+      <ul>
+        <li><a href="#">Biz Haqimizda</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Karyera</a></li>
+        <li><a href="#">Hamkorlar</a></li>
+        <li><a href="#">Aloqa</a></li>
+        <li><a href="#">OAV uchun</a></li>
+      </ul>
+    </div>
+    <div class="fc-col">
+      <h4>Yordam</h4>
+      <ul>
+        <li><a href="#">Savol-Javob</a></li>
+        <li><a href="#">Bron Qanday?</a></li>
+        <li><a href="#">Bekor Qilish</a></li>
+        <li><a href="#">Maxfiylik</a></li>
+        <li><a href="#">Shartlar</a></li>
+        <li><a href="#">Cookie</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 SkyWander. Barcha huquqlar himoyalangan. 🌍</div>
+    <div class="footer-links">
+      <a href="#">Maxfiylik Siyosati</a>
+      <a href="#">Foydalanish Shartlari</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+</footer>
+ 
+<div class="modal-backdrop" id="modal" onclick="modalBgClick(event)">
+  <div class="modal-wrap">
+    <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modalFormSection">
+      <div class="modal-header">
+        <div class="modal-tour-badge">✈ Bron Qilish</div>
+        <div class="modal-title" id="modalTourTitle">Tur Nomi</div>
+        <div class="modal-sub">Quyidagi ma'lumotlarni to'ldiring. Menejerimiz 30 daqiqa ichida bog'lanadi.</div>
+      </div>
+      <div class="modal-body">
+        <div class="mform-row">
+          <div class="mform-group">
+            <label>Ism</label>
+            <input type="text" placeholder="Ismingiz" id="mFirstName"/>
+          </div>
+          <div class="mform-group">
+            <label>Familiya</label>
+            <input type="text" placeholder="Familiyangiz"/>
+          </div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group">
+            <label>Telefon</label>
+            <input type="tel" placeholder="+998 90 000 00 00"/>
+          </div>
+          <div class="mform-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@example.com"/>
+          </div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group">
+            <label>Jo'nash Sanasi</label>
+            <input type="date"/>
+          </div>
+          <div class="mform-group">
+            <label>Qaytish Sanasi</label>
+            <input type="date"/>
+          </div>
+        </div>
+        <div class="mform-row">
+          <div class="mform-group">
+            <label>Yo'lovchilar Soni</label>
+            <select>
+              <option>1 kishi</option>
+              <option>2 kishi</option>
+              <option>3 kishi</option>
+              <option>4+ kishi</option>
+            </select>
+          </div>
+          <div class="mform-group">
+            <label>Mehmonxona Sinfi</label>
+            <select>
+              <option>3★ Standart</option>
+              <option>4★ Superior</option>
+              <option>5★ Luxury</option>
+            </select>
+          </div>
+        </div>
+        <div class="mform-group">
+          <label>Qo'shimcha Xohishlar</label>
+          <textarea placeholder="Olib borib qo'yish, sug'urta, bolalar uchun maxsus talab..."></textarea>
+        </div>
+        <div class="price-summary">
+          <div class="ps-row"><span>Asosiy narx (1 kishi)</span><span>$899</span></div>
+          <div class="ps-row"><span>Mehmonxona (7 kun)</span><span>$350</span></div>
+          <div class="ps-row"><span>Transfer</span><span>$80</span></div>
+          <div class="ps-row"><span>Chegirma (-15%)</span><span style="color:var(--rose)">-$198</span></div>
+          <div class="ps-row"><span>Jami</span><span>$1,131</span></div>
+        </div>
+        <div class="mform-group">
+          <label>To'lov Usuli</label>
+          <div class="pay-methods">
+            <div class="pay-method active" onclick="selectPay(this)"><i class="fa-solid fa-mobile-screen"></i>Click / Payme</div>
+            <div class="pay-method" onclick="selectPay(this)"><i class="fa-solid fa-credit-card"></i>Visa / MC</div>
+            <div class="pay-method" onclick="selectPay(this)"><i class="fa-solid fa-money-bill-wave"></i>Naqd</div>
+            <div class="pay-method" onclick="selectPay(this)"><i class="fa-solid fa-calendar-days"></i>Muddatli</div>
+          </div>
+        </div>
+        <button class="modal-submit" onclick="submitModal()">
+          <i class="fa-solid fa-lock"></i> Xavfsiz Band Qilish
+        </button>
+      </div>
+    </div>
+    <div class="modal-success" id="modalSuccess">
+      <div class="success-anim">‰</div>
+      <div class="success-title">Tabriklaymiz!</div>
+      <p class="success-msg">Bron muvaffaqiyatli amalga oshirildi!<br>Tez orada menejerimiz siz bilan bog'lanadi.<br><br>Bron raqami: <strong style="color:var(--gold)">#SW-<span id="bookNum"></span></strong></p>
+      <button class="modal-submit" style="margin-top:1.5rem" onclick="closeModal()">Yopish</button>
+    </div>
+  </div>
+</div>
+ 
+<button id="scrollBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+ 
+<div class="chat-widget">
+  <button class="chat-btn" onclick="toggleChat()">
+    <i class="fa-solid fa-headset"></i>
+    <div class="chat-pulse"></div>
+  </button>
+  <div class="chat-popup" id="chatPopup">
+    <div class="cp-head">
+      <div class="cp-avatar">🎧</div>
+      <div>
+        <div class="cp-name">SkyWander Qo'llab-quvvatlash</div>
+        <div class="cp-status">â— Onlayn — 24/7</div>
+      </div>
+    </div>
+    <div class="cp-msg">Salom! ðŸ‘‹ Sayohat rejalashtirishda yordam kerakmi? Bilet, tur yoki viza bo'yicha savollaringiz bo'lsa, bemalol yozing!</div>
+    <div class="cp-input">
+      <input class="cp-text" type="text" placeholder="Xabar yozing..." onkeydown="if(event.key==='Enter')sendChat(this)"/>
+      <button class="cp-send" onclick="sendChat(this.previousElementSibling)"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+</div>
+ 
+<script>
+
+(function(){
+  const canvas=document.getElementById('particles');
+  const ctx=canvas.getContext('2d');
+  let W,H,stars=[];
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  resize();
+  window.addEventListener('resize',resize);
+  for(let i=0;i<120;i++){
+    stars.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.5+.3,
+      o:Math.random()*.7+.1,
+      s:Math.random()*.5+.1
+    });
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(s=>{
+      s.o+=s.s*.02;
+      if(s.o>1||s.o<.1)s.s*=-1;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${s.o})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+ 
+const nav=document.getElementById('nav');
+const scrollBtn=document.getElementById('scrollBtn');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('solid',scrollY>80);
+  scrollBtn.classList.toggle('vis',scrollY>500);
+});
+ 
+function setTab(el){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+ 
+function destFilter(el,region){
+  document.querySelectorAll('.fpill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+function catFilter(el,cat){
+  document.querySelectorAll('.cat-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+function sortTours(val){
+  console.log('Sort by:',val);
+}
+ 
+function toggleWish(e,btn){
+  e.stopPropagation();
+  btn.classList.toggle('liked');
+  btn.innerHTML=btn.classList.contains('liked')
+    ?'<i class="fa-solid fa-heart"></i>'
+    :'<i class="fa-regular fa-heart"></i>';
+}
+function toggleFav(e,btn){
+  e.stopPropagation();
+  btn.classList.toggle('faved');
+  btn.innerHTML=btn.classList.contains('faved')
+    ?'<i class="fa-solid fa-heart"></i>'
+    :'<i class="fa-regular fa-heart"></i>';
+}
+ 
+function openModal(name){
+  document.getElementById('modalTourTitle').textContent=name||'';
+  document.getElementById('modalFormSection').style.display='block';
+  document.getElementById('modalSuccess').classList.remove('show');
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function modalBgClick(e){
+  if(e.target===document.getElementById('modal'))closeModal();
+}
+function submitModal(){
+  document.getElementById('modalFormSection').style.display='none';
+  document.getElementById('modalSuccess').classList.add('show');
+  document.getElementById('bookNum').textContent=Math.floor(100000+Math.random()*900000);
+}
+function selectPay(el){
+  document.querySelectorAll('.pay-method').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+ 
+function nlSub(btn){
+  const email=document.getElementById('nlEmail').value;
+  if(!email){alert('Iltimos email kiriting');return;}
+  btn.innerHTML='<i class="fa-solid fa-circle-check"></i> Obuna bo\'ldingiz!';
+  btn.style.background='var(--teal)';
+  btn.disabled=true;
+}
+ 
+function toggleChat(){
+  document.getElementById('chatPopup').classList.toggle('show');
+}
+function sendChat(input){
+  if(!input.value.trim())return;
+  const popup=document.getElementById('chatPopup');
+  const msg=document.createElement('div');
+  msg.style.cssText='background:rgba(212,168,67,.15);border-radius:10px;padding:.6rem .8rem;font-size:.8rem;margin-top:.5rem;text-align:right';
+  msg.textContent=input.value;
+  popup.insertBefore(msg,popup.querySelector('.cp-input'));
+  input.value='';
+  setTimeout(()=>{
+    const reply=document.createElement('div');
+    reply.className='cp-msg';
+    reply.style.marginTop='.5rem';
+    reply.textContent='Rahmat! Mutaxassisimiz tez orada siz bilan bog\'lanadi. ðŸ˜Š';
+    popup.insertBefore(reply,popup.querySelector('.cp-input'));
+  },1000);
+}
+ 
+function startCountdown(id,hours,mins,secs){
+  let total=hours*3600+mins*60+secs;
+  function tick(){
+    const el=document.getElementById(id);
+    if(!el)return;
+    const h=Math.floor(total/3600);
+    const m=Math.floor((total%3600)/60);
+    const s=total%60;
+    const pad=n=>String(n).padStart(2,'0');
+    el.innerHTML=`
+      <div class="cd-unit"><span class="cd-num">${pad(h)}</span><span class="cd-label">Soat</span></div>
+      <div class="cd-unit"><span class="cd-num">${pad(m)}</span><span class="cd-label">Daqiqa</span></div>
+      <div class="cd-unit"><span class="cd-num">${pad(s)}</span><span class="cd-label">Soniya</span></div>
+    `;
+    if(total>0){total--;setTimeout(tick,1000);}
+    else{el.innerHTML='<span style="color:var(--rose);font-size:.8rem;font-weight:700">Taklif tugadi!</span>';}
+  }
+  tick();
+}
+startCountdown('cd1',4,32,18);
+startCountdown('cd2',2,15,44);
+startCountdown('cd3',8,59,2);
+startCountdown('cd4',11,22,37);
+ 
+const sections=['destinations','tours','deals','categories','guides','testimonials'];
+window.addEventListener('scroll',()=>{
+  let cur='';
+  sections.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&scrollY>=el.offsetTop-200)cur=id;
+  });
+  document.querySelectorAll('.nav-center a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+cur)a.classList.add('active');
+  });
+});
+</script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="./site-enhance.js"></script>
+</body>
+</html>
+
+
+
+
+
+

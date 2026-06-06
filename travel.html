@@ -1,0 +1,543 @@
+﻿<!DOCTYPE html>
+
+<html lang="uz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkyWander — Sayohat &amp; Aviabiletlar</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet"/>
+<link href="./site-enhance.css" rel="stylesheet"/>
+<link href="./icons-fix.css" rel="stylesheet"/>
+<link href="travel.css" rel="stylesheet"/></head>
+<body>
+
+<nav id="navbar">
+<a href="./home.html" class="logo-link"><div class="logo">Sky<span>Wander</span></div></a>
+<ul class="nav-links">
+<li><a href="#destinations">Manzillar</a></li>
+<li><a href="#tours">Turlar</a></li>
+<li><a href="#features">Xizmatlar</a></li>
+<li><a href="#testimonials">Sharhlar</a></li>
+<li><a href="#newsletter">Aloqa</a></li>
+</ul>
+<div class="nav-pages">
+<a href="./home.html">Bosh</a>
+<a href="./travel.html">Sayohat</a>
+<a href="./premium.html">Premium</a>
+</div>
+<button class="nav-cta" onclick="openModal('Tanlangan Tur')"><i class="fa-solid fa-ticket"></i> Bilet Sotib Ol</button>
+</nav>
+
+<section id="hero">
+<div class="stars" id="starsContainer"></div>
+<div class="plane-deco" aria-hidden="true"><i class="fa-solid fa-plane"></i></div>
+<div class="hero-content" data-aos="fade-up" data-aos-duration="900">
+<div class="hero-badge"><i class="fa-solid fa-globe"></i> 150+ Mamlakat • Onlayn Bilet</div>
+<h1>Dunyo <em>Seni</em> Kutmoqda</h1>
+<p class="hero-sub">Orzuingizdagi sayohatni bir daqiqada rejalang. Aviabilet, mehmonxona va tour paketlarini eng qulay narxlarda band qiling.</p>
+<div class="hero-btns">
+<button class="btn-primary-custom" onclick="document.getElementById('search-section').scrollIntoView({behavior:'smooth'})">
+<i class="fa-solid fa-magnifying-glass"></i> Bilet Qidirish
+      </button>
+<button class="btn-outline-custom" onclick="document.getElementById('tours').scrollIntoView({behavior:'smooth'})">
+<i class="fa-solid fa-circle-play"></i> Turlarni Ko'rish
+      </button>
+</div>
+<div class="hero-stats">
+<div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Mamnun Mijoz</div></div>
+<div class="stat"><div class="stat-num">150+</div><div class="stat-label">Mamlakat</div></div>
+<div class="stat"><div class="stat-num">4.9<i class="fa-solid fa-star" style="font-size:.65em;margin-left:2px"></i></div><div class="stat-label">Reyting</div></div>
+</div>
+</div>
+</section>
+
+<div id="search-section">
+<div class="container-fluid">
+<div class="search-box">
+<h3><i class="fa-solid fa-plane"></i> Sayohatni Rejalashtiring</h3>
+<div class="search-tabs">
+<button class="stab active" onclick="setTab(this)">Aviabilet</button>
+<button class="stab" onclick="setTab(this)">Tour Paket</button>
+<button class="stab" onclick="setTab(this)">Mehmonxona</button>
+<button class="stab" onclick="setTab(this)">Transfer</button>
+</div>
+<div class="search-fields">
+<div class="field-group">
+<label>Qayerdan</label>
+<input placeholder="Toshkent (TAS)" type="text"/>
+</div>
+<div class="field-group">
+<label>Qayerga</label>
+<input placeholder="Dubai (DXB)" type="text"/>
+</div>
+<div class="field-group">
+<label>Jo'nash Sanasi</label>
+<input type="date"/>
+</div>
+<div class="field-group">
+<label>Qaytish Sanasi</label>
+<input type="date"/>
+</div>
+<div class="field-group">
+<label>Yo'lovchilar</label>
+<select>
+<option>1 Kishi</option>
+<option>2 Kishi</option>
+<option>3 Kishi</option>
+<option>4+ Kishi</option>
+</select>
+</div>
+<div class="field-group">
+<label>Sinf</label>
+<select>
+<option>Econom</option>
+<option>Business</option>
+<option>First Class</option>
+</select>
+</div>
+<div class="field-group">
+<label>Â </label>
+<button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i> Qidirish</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<section id="destinations">
+<div class="section-tag"><i class="fa-solid fa-globe-americas"></i> Mashhur Manzillar</div>
+<div class="section-title">Eng Ko'p Tanlangan<br/>Yo'nalishlar</div>
+<div class="dest-grid">
+<div class="dest-card" onclick="openModal('Dubai — Oltin Shahar')">
+<img alt="Dubai" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=600&amp;q=80"/>
+<div class="dest-overlay"></div>
+<div class="dest-info">
+<div class="dest-country">🇦🇪 BAA</div>
+<div class="dest-name">Dubai</div>
+<div class="dest-price">dan <strong>$299</strong> / kishi</div>
+</div>
+</div>
+<div class="dest-card" onclick="openModal('Istanbul — Ikki Qit\'a')">
+<img alt="Istanbul" src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?w=600&amp;q=80"/>
+<div class="dest-overlay"></div>
+<div class="dest-info">
+<div class="dest-country">🇹🇷 Turkiya</div>
+<div class="dest-name">Istanbul</div>
+<div class="dest-price">dan <strong>$199</strong> / kishi</div>
+</div>
+</div>
+<div class="dest-card" onclick="openModal('Bangkok — Osiyo Durdonasi')">
+<img alt="Bangkok" src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?w=600&amp;q=80"/>
+<div class="dest-overlay"></div>
+<div class="dest-info">
+<div class="dest-country">🇹🇭 Tailand</div>
+<div class="dest-name">Bangkok</div>
+<div class="dest-price">dan <strong>$349</strong> / kishi</div>
+</div>
+</div>
+<div class="dest-card" onclick="openModal('Paris — Muhabbat Shahri')">
+<img alt="Paris" src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&amp;q=80"/>
+<div class="dest-overlay"></div>
+<div class="dest-info">
+<div class="dest-country">🇫🇷 Fransiya</div>
+<div class="dest-name">Paris</div>
+<div class="dest-price">dan <strong>$459</strong> / kishi</div>
+</div>
+</div>
+<div class="dest-card" onclick="openModal('Maldive — Jannat Orollari')">
+<img alt="Maldives" src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=600&amp;q=80"/>
+<div class="dest-overlay"></div>
+<div class="dest-info">
+<div class="dest-country">🇲🇻 Maldiv</div>
+<div class="dest-name">Maldive</div>
+<div class="dest-price">dan <strong>$799</strong> / kishi</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<div class="row align-items-center mb-5">
+<div class="col-md-6">
+<div class="section-tag"><i class="fa-solid fa-bolt"></i> Nima Uchun Biz?</div>
+<div class="section-title">Sayohatingizni<br/>Biz Bilan Oson Qiling</div>
+</div>
+<div class="col-md-6">
+<p class="section-sub">Yillar davomida 50,000+ mijozga xizmat ko'rsatib, sayohat sohasida ishonchli brendga aylandik. Har bir safar — yangi tajriba.</p>
+</div>
+</div>
+<div class="features-grid">
+<div class="feature-card">
+<div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="feat-title">100% Xavfsiz To'lov</div>
+<div class="feat-desc">SSL shifrlash va PCI DSS sertifikatlangan to'lov tizimi. Pullaringiz to'liq himoyalangan.</div>
+</div>
+<div class="feature-card">
+<div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
+<div class="feat-title">Tezkor Bron</div>
+<div class="feat-desc">2 daqiqada bilet bron qiling. Darhol elektron bilet email manzilingizga yuboriladi.</div>
+</div>
+<div class="feature-card">
+<div class="feat-icon"><i class="fa-solid fa-headset"></i></div>
+<div class="feat-title">24/7 Qo'llab-quvvatlash</div>
+<div class="feat-desc">Har qanday savolingiz bo'lsa, bizning mutaxassislarimiz doim yordam berishga tayyor.</div>
+</div>
+<div class="feature-card">
+<div class="feat-icon"><i class="fa-solid fa-tag"></i></div>
+<div class="feat-title">Eng Yaxshi Narx</div>
+<div class="feat-desc">Narx kafolati. Agar arzonroq topsangiz, farqini qaytarib beramiz.</div>
+</div>
+<div class="feature-card">
+<div class="feat-icon"><i class="fa-solid fa-rotate"></i></div>
+<div class="feat-title">Bekor Qilish Imkoniyati</div>
+<div class="feat-desc">Rejalaringiz o'zgardimi? Ko'pchilik turlar uchun bepul bekor qilish imkoniyati mavjud.</div>
+</div>
+<div class="feature-card">
+<div class="feat-icon"><i class="fa-solid fa-language"></i></div>
+<div class="feat-title">Ko'p Tillilik</div>
+<div class="feat-desc">Uzbek, Rus, Ingliz tillarida xizmat. Visa hujjatlarida ham yordam beramiz.</div>
+</div>
+</div>
+</section>
+
+<section id="tours">
+<div class="d-flex justify-content-between align-items-end mb-2">
+<div>
+<div class="section-tag"><i class="fa-solid fa-map"></i> Mashhur Turlar</div>
+<div class="section-title">Eng Ko'p Sotilgan<br/>Tour Paketlar</div>
+</div>
+<button class="btn-outline-custom" style="white-space:nowrap">Barchasini Ko'r <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+<div class="tours-grid">
+
+<div class="tour-card">
+<div class="tour-img">
+<img alt="Bali" src="https://images.unsplash.com/photo-1547483238-2cbf881a559f?w=500&amp;q=80"/>
+<div class="tour-badge"><i class="fa-solid fa-fire"></i> Bestseller</div>
+<div class="tour-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+</div>
+<div class="tour-body">
+<div class="tour-location"><i class="fa-solid fa-location-dot"></i> Bali, Indoneziya</div>
+<div class="tour-title">Bali — Xudolar Oroli 7 Kunlik Safari</div>
+<div class="tour-meta">
+<span><i class="fa-solid fa-calendar-days"></i> 7 kun</span>
+<span><i class="fa-solid fa-users"></i> Maks 12</span>
+<span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+</div>
+<div class="tour-footer">
+<div class="tour-price">$899 <small>/kishi</small></div>
+<button class="book-btn" onclick="openModal('Bali — Xudolar Oroli 7 Kunlik Safari')">Band Qil</button>
+</div>
+</div>
+</div>
+
+<div class="tour-card">
+<div class="tour-img">
+<img alt="Istanbul" src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=500&amp;q=80"/>
+<div class="tour-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Premium</div>
+<div class="tour-rating"><i class="fa-solid fa-star"></i> 4.8</div>
+</div>
+<div class="tour-body">
+<div class="tour-location"><i class="fa-solid fa-location-dot"></i> Istanbul, Turkiya</div>
+<div class="tour-title">Istanbul &amp; Kapadokiya 5 Kunlik Ekskursiya</div>
+<div class="tour-meta">
+<span><i class="fa-solid fa-calendar-days"></i> 5 kun</span>
+<span><i class="fa-solid fa-users"></i> Maks 20</span>
+<span><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+</div>
+<div class="tour-footer">
+<div class="tour-price">$549 <small>/kishi</small></div>
+<button class="book-btn" onclick="openModal('Istanbul &amp; Kapadokiya 5 Kunlik Ekskursiya')">Band Qil</button>
+</div>
+</div>
+</div>
+
+<div class="tour-card">
+<div class="tour-img">
+<img alt="Japan" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=500&amp;q=80"/>
+<div class="tour-badge"><i class="fa-solid fa-leaf"></i> Yangi</div>
+<div class="tour-rating"><i class="fa-solid fa-star"></i> 5.0</div>
+</div>
+<div class="tour-body">
+<div class="tour-location"><i class="fa-solid fa-location-dot"></i> Tokio, Yaponiya</div>
+<div class="tour-title">Yaponiya Sakarasi — Tokyo &amp; Kyoto 10 Kun</div>
+<div class="tour-meta">
+<span><i class="fa-solid fa-calendar-days"></i> 10 kun</span>
+<span><i class="fa-solid fa-users"></i> Maks 15</span>
+<span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+</div>
+<div class="tour-footer">
+<div class="tour-price">$1,299 <small>/kishi</small></div>
+<button class="book-btn" onclick="openModal('Yaponiya Sakarasi — Tokyo &amp; Kyoto 10 Kun')">Band Qil</button>
+</div>
+</div>
+</div>
+
+<div class="tour-card">
+<div class="tour-img">
+<img alt="Egypt" src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=500&amp;q=80"/>
+<div class="tour-badge"><i class="fa-solid fa-landmark"></i> Tarixiy</div>
+<div class="tour-rating"><i class="fa-solid fa-star"></i> 4.7</div>
+</div>
+<div class="tour-body">
+<div class="tour-location"><i class="fa-solid fa-location-dot"></i> Qohira, Misr</div>
+<div class="tour-title">Misr Sirlari — Piramidalar &amp; Nil Kruizi 8 Kun</div>
+<div class="tour-meta">
+<span><i class="fa-solid fa-calendar-days"></i> 8 kun</span>
+<span><i class="fa-solid fa-users"></i> Maks 25</span>
+<span><i class="fa-solid fa-plane"></i> O'tish bilan</span>
+</div>
+<div class="tour-footer">
+<div class="tour-price">$699 <small>/kishi</small></div>
+<button class="book-btn" onclick="openModal('Misr Sirlari — Piramidalar &amp; Nil Kruizi 8 Kun')">Band Qil</button>
+</div>
+</div>
+</div>
+
+<div class="tour-card">
+<div class="tour-img">
+<img alt="Swiss" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=500&amp;q=80"/>
+<div class="tour-badge"><i class="fa-solid fa-mountain"></i> Tabiat</div>
+<div class="tour-rating"><i class="fa-solid fa-star"></i> 4.9</div>
+</div>
+<div class="tour-body">
+<div class="tour-location"><i class="fa-solid fa-location-dot"></i> Bern, Shveytsariya</div>
+<div class="tour-title">Shveytsariya Alps — Trekking &amp; Muzliklar 6 Kun</div>
+<div class="tour-meta">
+<span><i class="fa-solid fa-calendar-days"></i> 6 kun</span>
+<span><i class="fa-solid fa-users"></i> Maks 10</span>
+<span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+</div>
+<div class="tour-footer">
+<div class="tour-price">$1,099 <small>/kishi</small></div>
+<button class="book-btn" onclick="openModal('Shveytsariya Alps — Trekking &amp; Muzliklar 6 Kun')">Band Qil</button>
+</div>
+</div>
+</div>
+
+<div class="tour-card">
+<div class="tour-img">
+<img alt="Maldives" src="https://images.unsplash.com/photo-1602002418082-a4443e081dd1?w=500&amp;q=80"/>
+<div class="tour-badge"><i class="fa-solid fa-gem"></i> Luxury</div>
+<div class="tour-rating"><i class="fa-solid fa-star"></i> 5.0</div>
+</div>
+<div class="tour-body">
+<div class="tour-location"><i class="fa-solid fa-location-dot"></i> Malé, Maldiv</div>
+<div class="tour-title">Maldiv Honeymoon — Over Water Villa 5 Kun</div>
+<div class="tour-meta">
+<span><i class="fa-solid fa-calendar-days"></i> 5 kun</span>
+<span><i class="fa-solid fa-users"></i> Juftlar</span>
+<span><i class="fa-solid fa-plane"></i> To'g'ridan</span>
+</div>
+<div class="tour-footer">
+<div class="tour-price">$1,899 <small>/kishi</small></div>
+<button class="book-btn" onclick="openModal('Maldiv Honeymoon — Over Water Villa 5 Kun')">Band Qil</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="testimonials">
+<div class="text-center mb-2">
+<div class="section-tag" style="text-align:center"><i class="fa-solid fa-comments"></i> Mijozlar Fikri</div>
+<div class="section-title" style="text-align:center">Ular Bizni Ishondi,<br/>Siz Ham Ishoning</div>
+</div>
+<div class="testi-grid">
+<div class="testi-card">
+<div class="stars-row">★★★★★</div>
+<div class="testi-text">"Dubaiga safari ajoyib o'tdi! Hamma narsa rejalashtirilgan, guide professional va mehribon. Keyin ham albatta SkyWander orqali boramiz!"</div>
+<div class="testi-author">
+<div class="avatar">ZA</div>
+<div><div class="author-name">Zulfiya Azimova</div><div class="author-loc">📍 Toshkent</div></div>
+</div>
+</div>
+<div class="testi-card">
+<div class="stars-row">★★★★★</div>
+<div class="testi-text">"Istanbul &amp; Kapadokiya safari umrimning eng yaxshi tajribalaridan biri bo'ldi. Narx-sifat nisbati ideal. Tavsiya qilaman!"</div>
+<div class="testi-author">
+<div class="avatar">BM</div>
+<div><div class="author-name">Bobur Mirzayev</div><div class="author-loc">📍 Samarqand</div></div>
+</div>
+</div>
+<div class="testi-card">
+<div class="stars-row">★★★★★</div>
+<div class="testi-text">"Oilam bilan Tailandga bordik, hammasi mukammal edi. Vizadan tortib transfer va mehmonxonagacha hamma narsani o'zlari hal qilishdi."</div>
+<div class="testi-author">
+<div class="avatar">NK</div>
+<div><div class="author-name">Nodira Karimova</div><div class="author-loc">📍 Andijon</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="newsletter">
+<div class="newsletter-inner">
+<div class="section-tag" style="text-align:center"><i class="fa-solid fa-envelope"></i> Yangiliklar</div>
+<div class="section-title" style="text-align:center">Maxsus Takliflardan<br/>Xabardor Bo'ling</div>
+<p style="color:var(--muted);margin-top:.8rem">Eng arzon aviabiletlar va maxsus chegirmalar haqida birinchi bo'lib bilib oling.</p>
+<div class="nl-input-row">
+<input class="nl-input" placeholder="Email manzilingiz..." type="email"/>
+<button class="nl-btn" onclick="nlSubmit(this)"><i class="fa-solid fa-paper-plane"></i> Obuna</button>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo">Sky<span>Wander</span></div>
+<div class="footer-desc">Sayohatni sevuvchilar uchun yaratilgan platforma. 2019 yildan beri 50,000+ mijozga xizmat ko'rsatamiz.</div>
+<div class="social-row">
+<a class="soc-btn" href="#"><i class="fa-brands fa-instagram"></i></a>
+<a class="soc-btn" href="#"><i class="fa-brands fa-telegram"></i></a>
+<a class="soc-btn" href="#"><i class="fa-brands fa-facebook"></i></a>
+<a class="soc-btn" href="#"><i class="fa-brands fa-youtube"></i></a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Yo'nalishlar</h4>
+<ul>
+<li><a href="#">Dubai</a></li>
+<li><a href="#">Istanbul</a></li>
+<li><a href="#">Maldiv</a></li>
+<li><a href="#">Tailand</a></li>
+<li><a href="#">Yaponiya</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Xizmatlar</h4>
+<ul>
+<li><a href="#">Aviabilet</a></li>
+<li><a href="#">Tour Paket</a></li>
+<li><a href="#">Mehmonxona</a></li>
+<li><a href="#">Viza Yordam</a></li>
+<li><a href="#">Transfer</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Kompaniya</h4>
+<ul>
+<li><a href="#">Biz Haqimizda</a></li>
+<li><a href="#">Blog</a></li>
+<li><a href="#">Karyera</a></li>
+<li><a href="#">Aloqa</a></li>
+<li><a href="#">Maxfiylik</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">© 2025 SkyWander. Barcha huquqlar himoyalangan. 🌍</div>
+</footer>
+
+<div class="modal-overlay" id="bookModal">
+<div class="modal-box">
+<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+<div class="modal-form">
+<div class="modal-title">✈ Bilet Band Qilish</div>
+<div class="modal-sub" id="modalTourName">Tanlangan tur</div>
+<div class="form-row">
+<div class="form-group">
+<label>Ism</label>
+<input placeholder="Ismingiz" type="text"/>
+</div>
+<div class="form-group">
+<label>Familiya</label>
+<input placeholder="Familiyangiz" type="text"/>
+</div>
+</div>
+<div class="form-group">
+<label>Telefon</label>
+<input placeholder="+998 90 000 00 00" type="tel"/>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input placeholder="email@example.com" type="email"/>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Jo'nash Sanasi</label>
+<input type="date"/>
+</div>
+<div class="form-group">
+<label>Yo'lovchilar Soni</label>
+<select>
+<option>1 kishi</option>
+<option>2 kishi</option>
+<option>3 kishi</option>
+<option>4+ kishi</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label>To'lov Usuli</label>
+<select>
+<option>Click / Payme</option>
+<option>Visa / Mastercard</option>
+<option>Naqd pul</option>
+<option>Muddatli to'lov</option>
+</select>
+</div>
+<button class="pay-btn" onclick="submitBooking()">
+<i class="fa-solid fa-lock"></i> Xavfsiz Band Qilish
+      </button>
+</div>
+<div class="success-box" id="successBox">
+<div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+<div class="modal-title">Tabriklaymiz!</div>
+<p style="color:var(--muted);margin-top:.5rem;line-height:1.6">Bron muvaffaqiyatli amalga oshirildi! Tez orada menejerimiz siz bilan bog'lanadi.</p>
+<button class="pay-btn" onclick="closeModal()" style="margin-top:1.5rem">Yopish</button>
+</div>
+</div>
+</div>
+
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<i class="fa-solid fa-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="./site-enhance.js"></script>
+<script>
+  // Tabs
+  function setTab(el){
+    document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // Modal
+  function openModal(name){
+    document.getElementById('modalTourName').textContent=name||'';
+    document.getElementById('bookModal').classList.add('active');
+    document.querySelector('.modal-form').classList.remove('hide');
+    document.getElementById('successBox').classList.remove('show');
+  }
+  function closeModal(){
+    document.getElementById('bookModal').classList.remove('active');
+  }
+  document.getElementById('bookModal').addEventListener('click',function(e){
+    if(e.target===this) closeModal();
+  });
+
+  function submitBooking(){
+    document.querySelector('.modal-form').classList.add('hide');
+    document.getElementById('successBox').classList.add('show');
+  }
+
+  // Newsletter
+  function nlSubmit(btn){
+    btn.innerHTML='<i class="fa-solid fa-check"></i> Obuna Olindi!';
+    btn.style.background='#1a9fa8';
+    btn.disabled=true;
+  }
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
